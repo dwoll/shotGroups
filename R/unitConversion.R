@@ -101,7 +101,7 @@ function(conversion) {
                "km2foot"=facKM2FT,
                "km2yd"  =facKM2YD,
                "km2yard"=facKM2YD,
-               
+
                "in2mm"    =facIN2MM,
                "inch2mm"  =facIN2MM,
                "in2cm"    =facIN2CM,
@@ -121,6 +121,8 @@ function(conversion) {
                "inch2feet"=facIN2FT,
                "inch2foot"=facIN2FT,
                "in2yd"    =facIN2YD,
+               "in2yard"  =facIN2YD,
+               "inch2yd"  =facIN2YD,
                "inch2yard"=facIN2YD,
                
                "yd2mm"    =facYD2MM,
@@ -132,6 +134,8 @@ function(conversion) {
                "yd2km"    =facYD2KM,
                "yard2km"  =facYD2KM,
                "yd2in"    =facYD2IN,
+               "yd2inch"  =facYD2IN,
+               "yard2in"  =facYD2IN,
                "yard2inch"=facYD2IN,
                "yd2ft"    =facYD2FT,
                "yd2feet"  =facYD2FT,
@@ -143,14 +147,18 @@ function(conversion) {
                "yd2yard"  =facYD2YD,
                "yard2yd"  =facYD2YD,
                "yard2yard"=facYD2YD,
-               
+
                "ft2mm"    =facFT2MM,
+               "foot2mm"  =facFT2MM,
                "feet2mm"  =facFT2MM,
                "ft2cm"    =facFT2CM,
+               "foot2cm"  =facFT2CM,
                "feet2cm"  =facFT2CM,
                "ft2m"     =facFT2M,
+               "foot2m"   =facFT2M,
                "feet2m"   =facFT2M,
                "ft2km"    =facFT2KM,
+               "foot2km"  =facFT2KM,
                "feet2km"  =facFT2KM,
                "ft2in"    =facFT2IN,
                "ft2inch"  =facFT2IN,
