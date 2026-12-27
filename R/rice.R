@@ -251,7 +251,7 @@ function(n, nu, sigma, method=c("eigen", "chol", "cdf")) {
         xy <- X %*% diag(rep(sigma, 2))     # with cov-mat according to sigma
 
         ## move to mean nu
-        xyMove <- sweep(xy, 2, nu, FUN="+")
+        xyMove <- sweep(xy, 2, c(nu, 0), FUN="+")
         sqrt(rowSums(xyMove^2))             # distances to center
     } else if(method == "chol") {
         covMat <- diag(rep(sigma^2, 2))
@@ -263,7 +263,7 @@ function(n, nu, sigma, method=c("eigen", "chol", "cdf")) {
         xy <- matrix(rnorm(n*2), nrow=n) %*% CFord
 
         ## move to mean nu
-        xyMove <- sweep(xy, 2, nu, FUN="+")
+        xyMove <- sweep(xy, 2, c(nu, 0), FUN="+")
         sqrt(rowSums(xyMove^2))          # distances to center
     } else if(method == "cdf") {
         u <- runif(n)                    # uniform random numbers
