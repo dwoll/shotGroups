@@ -88,19 +88,20 @@ function(xy, dstTarget, conversion, center=FALSE, doRob=FALSE,
     }
 
     getCtr_loo <- function(i, rob=FALSE) {
-        xy_i    <- xy[i, ]
-        xy_loo  <- xy[setdiff(idx, i), ]
+        xy_i    <- xy[i, , drop=FALSE]
+        xy_loo  <- xy[setdiff(idx, i), , drop=FALSE]
         ctr_loo <- getCtr(xy_loo, rob=rob)
-        dst_loo <- sqrt(rowSums(scale(xy_loo, center=TRUE, scale=FALSE)^2))
+        dst_loo <- sqrt(rowSums(scale(xy_loo, center=ctr_loo, scale=FALSE)^2))
         dst_i   <- sqrt(sum((xy_i - ctr_loo)^2))
-        list(xy_i=xy[i, ], dst_i=dst_i, ctr_loo=ctr_loo, dst_loo=dst_loo)
+        list(xy_i   =xy[i, , drop=FALSE],
+             dst_i  =dst_i,
+             ctr_loo=ctr_loo,
+             dst_loo=dst_loo)
     }
 
     if(doRob && haveRob) {                # center
-        ctr     <- getCtr(xy, rob=TRUE)
         ctr_loo <- lapply(idx, getCtr_loo, rob=TRUE)
     } else {
-        ctr     <- getCtr(xy, rob=FALSE)
         ctr_loo <- lapply(idx, getCtr_loo, rob=FALSE)
     }
 
@@ -114,14 +115,14 @@ function(xy, dstTarget, conversion, center=FALSE, doRob=FALSE,
 
     ## remove outliers
     outlier <- vapply(ctr_loo, isOutlier, logical(1))
-    xy_sub  <- xy[!outlier, ]
+    xy_sub  <- xy[!outlier, , drop=FALSE]
     ctr_sub <- colMeans(xy_sub)
 
     ## using mean point of impact as the center, calculate minimum radius
     ## of circle that encloses all shots
     dst_all <- sqrt(rowSums(scale(xy_sub, center=ctr_sub, scale=FALSE)^2))
 
-    return(list(Kuchnost=max(dst_all),
+    return(list(Kuchnost=makeMOA(max(dst_all), dstTarget, conversion),
                 outlier=which(outlier),
                 ctr=ctr_sub))
 }

@@ -83,6 +83,10 @@ function(xy, level=0.5, dstTarget, conversion,
 
     ## radii confidence ellipse
     size <- makeMOA(mag*ellRad, dst=dstTarget, conversion=conversion)
+    if(p == 1L) {
+        size <- as.matrix(size)
+    }
+    
     colnames(size) <- if(p == 2L) {
         c("semi-major", "semi-minor")
     } else {
