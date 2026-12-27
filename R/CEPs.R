@@ -640,8 +640,13 @@ function(CEPlevel=0.5, sigma=diag(2), accuracy=FALSE) {
         sigmaY <- sqrt(sigma[2, 2])
 
         ## rotation angle gamma and rotation matrix
-        gamma <- atan((-2*covXY + sqrt(4*covXY^2 + (sigmaY^2 - sigmaX^2)^2)) /
-                          (sigmaY^2 - sigmaX^2))
+        ## check if nearly circular -> avoid dividing by 0
+        denom <- sigmaY^2 - sigmaX^2
+        gamma <- if(isTRUE(all.equal(0, denom))) {
+            0
+        } else {
+            atan((-2*covXY + sqrt(4*covXY^2 + (sigmaY^2 - sigmaX^2)^2)) / denom)
+        }
 
         A <- cbind(c(cos(gamma), sin(gamma)), c(-sin(gamma), cos(gamma)))
 
@@ -868,7 +873,7 @@ function(CEPlevel=0.5, ctr=c(0, 0), sigma=diag(length(ctr)), accuracy=FALSE) {
         }
 
         if(accuracy) {               # POA != POI
-            Valstar <- sqrt(ValstarMPI^2 + sum(ctr^2))
+            sqrt(ValstarMPI^2 + sum(ctr^2))
         } else {                     # POA = POI
             ValstarMPI
         }                            # if(accuracy)

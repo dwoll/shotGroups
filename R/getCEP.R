@@ -44,8 +44,6 @@ function(xy, CEPlevel=0.5, dstTarget, conversion,
         warning("Centering only works for data frames, ignored here")
     }
     
-    CEPlevel <- sort(unique(CEPlevel))
-
     type <- match.arg(type,
                       choices=c("CorrNormal", "GrubbsPearson", "GrubbsLiu",
                                 "GrubbsPatnaik", "Rayleigh", "Krempasky",
@@ -71,13 +69,15 @@ function(xy, CEPlevel=0.5, dstTarget, conversion,
     ## check if CEPlevel is given in percent
     CEPlevelBefore <- CEPlevel
     CEPlevel <- vapply(CEPlevel, function(x) {
-        if(x >= 1) { while(x >= 1) { x <- x / 100 } } else { x }
+        if(x >= 1) { while(x >= 1) { x <- x / 100 }; x } else { x }
     }, numeric(1))
 
     if(any(CEPlevelBefore != CEPlevel)) {
         warning(c("CEPlevel must be in (0,1) and was set to ", CEPlevel))
     }
 
+    CEPlevel <- sort(unique(CEPlevel))
+    
     ## can we do robust estimation?
     Npts           <- nrow(xy)
     haveRobustbase <- requireNamespace("robustbase", quietly=TRUE)

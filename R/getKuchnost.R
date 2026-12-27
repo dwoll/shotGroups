@@ -15,7 +15,7 @@ function(xy, dstTarget, conversion, center=FALSE, doRob=FALSE,
             NA_real_
         }
     }
-    
+
     ## determine conversion factor from data if override is not given
     if(missing(conversion)) {
         conversion <- determineConversion(xy)
@@ -48,7 +48,7 @@ function(xy, dstTarget, conversion, center=FALSE, doRob=FALSE,
     } else {
         mean(dstTarget)
     }
-    
+
     conversion <- if(missing(conversion)    ||
                      all(is.na(conversion)) ||
                      (length(unique(conversion)) > 1L)) {
@@ -58,8 +58,17 @@ function(xy, dstTarget, conversion, center=FALSE, doRob=FALSE,
     }
 
     ## check if we can do robust estimation if so required
-    haveRob <- if(nrow(xy) < 4L) {
-        if(doRob) { warning("We need >= 4 points for robust estimations") }
+    haveRob <-  if(!requireNamespace("robustbase", quietly=TRUE)) {
+        if(doRob) {
+            warning("Please install package 'robustbase' for robust estimations")
+        }
+
+        FALSE
+    } else if(nrow(xy) < 4L) {
+        if(doRob) {
+            warning("We need >= 4 points for robust estimations")
+        }
+
         FALSE
     } else {
         TRUE
@@ -77,7 +86,7 @@ function(xy, dstTarget, conversion, center=FALSE, doRob=FALSE,
             colMeans(z)
         }
     }
-    
+
     getCtr_loo <- function(i, rob=FALSE) {
         xy_i    <- xy[i, ]
         xy_loo  <- xy[setdiff(idx, i), ]
@@ -107,7 +116,7 @@ function(xy, dstTarget, conversion, center=FALSE, doRob=FALSE,
     outlier <- vapply(ctr_loo, isOutlier, logical(1))
     xy_sub  <- xy[!outlier, ]
     ctr_sub <- colMeans(xy_sub)
-    
+
     ## using mean point of impact as the center, calculate minimum radius
     ## of circle that encloses all shots
     dst_all <- sqrt(rowSums(scale(xy_sub, center=ctr_sub, scale=FALSE)^2))

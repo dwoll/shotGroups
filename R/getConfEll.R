@@ -15,7 +15,7 @@ function(xy, level=0.5, dstTarget, conversion,
             NA_real_
         }
     }
-    
+
     ## determine conversion factor from data if override is not given
     if(missing(conversion)) {
         conversion <- determineConversion(xy)
@@ -40,7 +40,7 @@ function(xy, level=0.5, dstTarget, conversion,
     if(center) {
         warning("Centering only works for data frames, ignored here")
     }
-    
+
     ## check if CI level is given in percent
     if(level >= 1) {
         while(level >= 1) { level <- level / 100 }
@@ -54,7 +54,7 @@ function(xy, level=0.5, dstTarget, conversion,
     } else {
         mean(dstTarget)
     }
-    
+
     conversion <- if(missing(conversion)    ||
                      all(is.na(conversion)) ||
                      (length(unique(conversion)) > 1L)) {
@@ -62,7 +62,7 @@ function(xy, level=0.5, dstTarget, conversion,
     } else {
         unique(conversion)
     }
-    
+
     ## group center and covariance matrix
     ctr    <- colMeans(xy)                # group center
     covXY  <- cov(xy)                     # covariance matrix (x,y)-coords
@@ -75,13 +75,13 @@ function(xy, level=0.5, dstTarget, conversion,
     eUp  <- e * sign(e[2])                # rotate upwards 180 deg if necessary
     lens <- sqrt(Seig$values)
     deg  <- atan2(eUp[2], eUp[1])*180 / pi  # angle in degrees
-    
+
     ## magnification factor to turn error ellipse into confidence ellipse
     Npts <- nrow(xy)                      # number of observations
     dfn  <- ncol(xy)                      # numerator df
     dfd  <- Npts-1                        # denominator df
     mag  <- sqrt(dfn*qf(level, dfn, dfd)) # magnification factor = t-value
-    
+
     ## radii confidence ellipse
     size <- makeMOA(mag*ellRad, dst=dstTarget, conversion=conversion)
     colnames(size) <- if(dfn == 2L) {
@@ -104,14 +104,14 @@ function(xy, level=0.5, dstTarget, conversion,
         if(doRob && (Npts < 4L)) {
             warning("We need >= 4 points for robust estimations")
         }
-        
+
         if(doRob && !haveRobustbase) {
             warning("Please install package 'robustbase' for robust estimations")
         }
-        
+
         FALSE
     }
-    
+
     if(doRob && haveRob) {               # same for robust estimation
         rob       <- robustbase::covMcd(xy)
         ctrRob    <- rob$center
@@ -128,7 +128,7 @@ function(xy, level=0.5, dstTarget, conversion,
         eUp  <- e * sign(e[2])                  # rotate upwards 180 deg if necessary
         lens <- sqrt(Srobeig$values)
         deg  <- atan2(eUp[2], eUp[1])*180 / pi  # angle in degrees
-        
+
         aspRatRob <- sqrt(kappa(covXYrob, exact=TRUE))   # aspect ratio
         flatRob   <- 1 - (1/aspRatRob)   # flattening
         shapeRob  <- c(angle=deg, aspectRatio=aspRatRob, flattening=flatRob,

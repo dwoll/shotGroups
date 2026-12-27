@@ -29,10 +29,17 @@ function(xy, level=0.95, doRob=FALSE, type=c("LiZhangDai", "MOM")) {
     type <- match.arg(type)
 
     ## check if we can do robust estimation if so required
-    haveRob <- if(nrow(xy) < 4L) {
+    haveRob <-  if(!requireNamespace("robustbase", quietly=TRUE)) {
+        if(doRob) {
+            warning("Please install package 'robustbase' for robust estimations")
+        }
+
+        FALSE
+    } else if(nrow(xy) < 4L) {
         if(doRob) {
             warning("We need >= 4 points for robust estimations")
         }
+
         FALSE
     } else {
         rob <- robustbase::covMcd(xy, cor=FALSE)

@@ -64,15 +64,15 @@ shinyApp(
     #####-----------------------------------------------------------------------
     server=function(input, output, session) {
         session$onSessionEnded(stopApp)
-        
+
         #####-----------------------------------------------------------------------
         ## provide the data - reactive conductor
         #####-----------------------------------------------------------------------
-        
+
         coords <- reactive({
             ## only change when explicitly applied
             input$applyData
-            
+
             ## isolate against non-applied changes in data input UI elements
             isolate({
                 if(input$datIn == '1') {
@@ -82,7 +82,7 @@ shinyApp(
                     ## upload files
                     if(!is.null(input$fileUpload)) {
                         fPath <- input$fileUpload$datapath
-                        
+
                         if(input$fileType == '1') {          ## OnTarget 1.*
                             readDataOT1(fPath=dirname(fPath),  fNames=basename(fPath))
                         } else if(input$fileType == '2') {   ## OnTarget 2.*, 3.*
@@ -125,11 +125,11 @@ shinyApp(
                 }
             })
         })
-        
+
         #####---------------------------------------------------------------------------
         ## provide file information - UI element
         #####---------------------------------------------------------------------------
-        
+
         output$fileInfo <- renderUI({
             xy <- coords()
             dstTrgt <- if(!is.null(xy$distance) && !all(is.na(xy$distance))) {
@@ -137,25 +137,25 @@ shinyApp(
             } else {
                 "not available"
             }
-            
+
             unit_distance <- if(!is.null(xy$distance.unit)) {
                 paste(unique(xy$distance.unit), collapse=", ")
             } else {
                 NULL
             }
-            
+
             unit_xy <- if(!is.null(xy$point.unit)) {
                 paste(unique(xy$point.unit), collapse=", ")
             } else {
                 NULL
             }
-            
+
             nGroups <- if(!is.null(xy$series) && !all(is.na(xy$series))) {
                 nlevels(xy$series)
             } else {
                 nlevels(xy$group)
             }
-            
+
             comment <- attributes(xy)$comment
             ammo    <- if(!is.null(xy$ammunition)    &&
                           !all(is.na(xy$ammunition)) &&
@@ -164,7 +164,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             ## isolate against non-applied changes in data input UI elements
             isolate({
                 x <- if(input$datIn == "1") {
@@ -181,7 +181,7 @@ shinyApp(
                 } else {
                     paste0("<p>Pasted data<br />")
                 }
-                
+
                 y <- paste0(x, "Number of shots: ", nrow(xy),
                             "<br />Distance to target ", dstTrgt,
                             ifelse(!is.null(unit_distance), paste0(" [", unit_distance, "]"), ""),
@@ -192,14 +192,14 @@ shinyApp(
                 HTML(y)
             })
         })
-        
+
         #####---------------------------------------------------------------------------
         ## provide short file information - UI element
         #####---------------------------------------------------------------------------
-        
+
         output$fileInfoShort <- renderUI({
             xy <- coords()
-            
+
             ## isolate against non-applied changes in data input UI elements
             isolate({
                 nGroups <- if(!is.null(xy$series) && !all(is.na(xy$series))) {
@@ -207,7 +207,7 @@ shinyApp(
                 } else {
                     nlevels(xy$group)
                 }
-                
+
                 x <- if(input$datIn == "1") {
                     paste0("<p>Name: ", dataBuiltIn[input$builtInData], "<br />")
                 } else if((input$datIn == "2") && !is.null(input$fileUpload)) {
@@ -215,17 +215,17 @@ shinyApp(
                 } else {
                     paste0("<p>Pasted data<br />")
                 }
-                
+
                 y <- paste0(x, "Number of shots: ", nrow(xy),
                             "<br />Number of groups: ", nGroups, "</p>")
                 HTML(y)
             })
         })
-        
+
         #####---------------------------------------------------------------------------
         ## provide file name + ammo information - reactive conductor
         #####---------------------------------------------------------------------------
-        
+
         fileName <- reactive({
             xy <- coords()
             ammo <- if(!is.null(xy$ammunition)    &&
@@ -235,7 +235,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             ## isolate against non-applied changes in data input UI elements
             isolate({
                 fName <- if(input$datIn == "1") {
@@ -252,16 +252,16 @@ shinyApp(
                 c(fName, ammo, "")
             })
         })
-        
+
         #####---------------------------------------------------------------------------
         ## distance to target, unit distance, unit xy-coords - UI element
         #####---------------------------------------------------------------------------
-        
+
         dst_current <- reactiveValues(d=-1)
 
         getUnitDstXY <- reactive({
             input$applyData
-            
+
             ## isolate against changes in input$task
             ## only needs to change when new data is applied
             ## or when distance to target changes
@@ -287,7 +287,7 @@ shinyApp(
                         # browser()
                         dst_current$d <- -1
                     }
-                    
+
                     unitDst <- if(hasName(xy, "distance.unit") &&
                                   (length(unique(na.omit(xy$distance.unit))) == 1L)) {
                         unit <- unique(na.omit(xy$distance.unit))
@@ -328,7 +328,7 @@ shinyApp(
                 }
             })
         })
-        
+
         output$unitDstXY <- renderUI({
             unitDstXY <- getUnitDstXY()
             if(!is.null(unitDstXY)) {
@@ -342,21 +342,21 @@ shinyApp(
                                     choices=unitsXY, selected=unitDstXY$unitXY))
             }
         })
-        
+
         #####---------------------------------------------------------------------------
         ## string for conversion argument - unit distance to unit xy-coords
         ## reactive conductor
         #####---------------------------------------------------------------------------
-        
+
         conversionStr <- reactive({
             paste0(unitsDstInv[input$unitDst], "2",
                    unitsXYInv[input$unitXY], collapse="")
         })
-        
+
         #####---------------------------------------------------------------------------
         ## group shape
         #####---------------------------------------------------------------------------
-        
+
         ## output list - reactive conductor
         output$shapeGroups <- renderUI({
             xy <- coords()
@@ -378,7 +378,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## output list - reactive conductor
         shapeList <- reactive({
             xy <- coords()
@@ -388,7 +388,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                 groupShape(xySub,
                            center=input$shapeCenter,
@@ -401,7 +401,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## output - only selected list components
         output$shape <- renderPrint({
             out <- shapeList()
@@ -413,7 +413,7 @@ shinyApp(
                 invisible(NULL)
             }
         })
-        
+
         ## save output to file
         output$saveShape <- downloadHandler(
             filename=function() { "groupShape.txt" },
@@ -430,17 +430,17 @@ shinyApp(
             },
             contentType='text/plain' # MIME type
         )
-        
+
         ## create diagrams - output UI slots
         output$shapePlot <- renderUI({
             shapePlotOutL <- lapply(seq_len(nShapePlots), function(i) {
                 plotOutput(paste0("shapePlot", i))
             })
-            
+
             ## convert the list to a tagList and return
             do.call(tagList, shapePlotOutL)
         })
-        
+
         ## the actual plots - adapted from Winston Chang https://gist.github.com/wch/5436415
         for(i in seq_len(nShapePlots)) {
             local({
@@ -467,7 +467,7 @@ shinyApp(
                 })
             })
         }
-        
+
         ## save diagrams to file
         output$saveShapePDF <- downloadHandler(
             filename=function() { "groupShape.pdf" },
@@ -479,7 +479,7 @@ shinyApp(
                 } else {
                     NULL
                 }
-                
+
                 if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                     pdf(file)
                     for(i in seq_len(nShapePlots)) {
@@ -498,11 +498,11 @@ shinyApp(
             },
             contentType='application/pdf' # MIME type
         )
-        
+
         #####---------------------------------------------------------------------------
         ## group spread / precision
         #####---------------------------------------------------------------------------
-        
+
         ## output list - reactive conductor
         output$spreadGroups <- renderUI({
             xy <- coords()
@@ -516,7 +516,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## output list - reactive conductor
         spreadList <- reactive({
             ## if no CEP type is selected -> fall back to default CorrNormal
@@ -525,13 +525,13 @@ shinyApp(
             } else {
                 "CorrNormal"
             }
-            
+
             bootCI <- if(!is.null(input$spreadCItype)) {
                 CItypesInv[input$spreadCItype]
             } else {
                 "none"
             }
-            
+
             xy <- coords()
             xySub <- if(!is.null(xy) && hasName(input, "spreadGroupSel")) {
                 groupSel <- getGroups(xy)[input$spreadGroupSel]
@@ -554,7 +554,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## output - only selected list components
         output$spread <- renderPrint({
             out <- spreadList()
@@ -571,7 +571,7 @@ shinyApp(
                 invisible(NULL)
             }
         })
-        
+
         ## save output to file
         output$saveSpread <- downloadHandler(
             filename=function() { "groupPrecision.txt" },
@@ -594,17 +594,17 @@ shinyApp(
             },
             contentType='text/plain' # MIME type
         )
-        
+
         ## create diagrams - output UI slots
         output$spreadPlot <- renderUI({
             spreadPlotOutL <- lapply(seq_len(nSpreadPlots), function(i) {
                 plotOutput(paste0("spreadPlot", i))
             })
-            
+
             ## convert the list to a tagList and return
             do.call(tagList, spreadPlotOutL)
         })
-        
+
         ## the actual plots - adapted from Winston Chang https://gist.github.com/wch/5436415
         for(i in seq_len(nSpreadPlots)) {
             local({
@@ -617,7 +617,7 @@ shinyApp(
                     } else {
                         NULL
                     }
-                    
+
                     if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                         shotGroups:::groupSpreadPlot(xySub,
                                                      which=localI,
@@ -632,7 +632,7 @@ shinyApp(
                 })
             })
         }
-        
+
         ## save diagrams to file
         output$saveSpreadPDF <- downloadHandler(
             filename=function() { "groupPrecision.pdf" },
@@ -644,7 +644,7 @@ shinyApp(
                 } else {
                     NULL
                 }
-                
+
                 if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                     pdf(file)
                     for(i in seq_len(nSpreadPlots)) {
@@ -663,11 +663,11 @@ shinyApp(
             },
             contentType='application/pdf' # MIME type
         )
-        
+
         #####---------------------------------------------------------------------------
         ## group location / accuracy
         #####---------------------------------------------------------------------------
-        
+
         ## output list - reactive conductor
         output$locGroups <- renderUI({
             xy <- coords()
@@ -681,7 +681,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## output list - reactive conductor
         locationList <- reactive({
             bootCI <- if(!is.null(input$locCItype)) {
@@ -689,7 +689,7 @@ shinyApp(
             } else {
                 "none"
             }
-            
+
             xy <- coords()
             xySub <- if(!is.null(xy) && hasName(input, "locGroupSel")) {
                 groupSel <- getGroups(xy)[input$locGroupSel]
@@ -697,7 +697,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                 groupLocation(xySub,
                               plots=FALSE,
@@ -709,7 +709,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## output - only selected list components
         output$location <- renderPrint({
             out <- locationList()
@@ -724,7 +724,7 @@ shinyApp(
                 invisible(NULL)
             }
         })
-        
+
         ## save output to file
         output$saveLocation <- downloadHandler(
             filename=function() { "groupAccuracy.txt" },
@@ -745,7 +745,7 @@ shinyApp(
             },
             contentType='text/plain' # MIME type
         )
-        
+
         ## show diagram
         output$locationPlot <- renderPlot({
             xy <- coords()
@@ -755,7 +755,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                 groupLocation(xySub,
                               plots=TRUE,
@@ -767,7 +767,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## save diagram to file
         output$saveLocationPDF <- downloadHandler(
             filename=function() { "groupAccuracy.pdf" },
@@ -779,7 +779,7 @@ shinyApp(
                 } else {
                     NULL
                 }
-                
+
                 if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                     pdf(file)
                     groupLocation(xySub,
@@ -795,11 +795,11 @@ shinyApp(
             },
             contentType='application/pdf' # MIME type
         )
-        
+
         #####-----------------------------------------------------------------------
         ## compare groups
         #####-----------------------------------------------------------------------
-        
+
         ## output list - reactive conductor
         output$compGroups <- renderUI({
             xy <- coords()
@@ -813,7 +813,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## list of output comonents to choose from - UI element
         output$compOut <- renderUI({
             #         xy <- coords()
@@ -833,7 +833,7 @@ shinyApp(
             #             NULL
             #         }
         })
-        
+
         ## output - only selected list components
         compareList <- reactive({
             CEPtype  <- if(!is.null(input$cmpCEPtype)) {
@@ -841,7 +841,7 @@ shinyApp(
             } else {
                 "CorrNormal"
             }
-            
+
             xy <- coords()
             xySub <- if(!is.null(xy) && hasName(input, "compGroupSel")) {
                 groupSel <- getGroups(xy)[input$compGroupSel]
@@ -849,7 +849,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                 res <- compareGroups(xySub,
                                      plots=FALSE,
@@ -866,7 +866,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## output - only selected list components
         output$compare <- renderPrint({
             out <- compareList()
@@ -887,8 +887,8 @@ shinyApp(
                 invisible(NULL)
             }
         })
-        
-        
+
+
         ## save output to text file
         output$saveCompare <- downloadHandler(
             filename=function() { "groupCompare.txt" },
@@ -915,17 +915,17 @@ shinyApp(
             },
             contentType='text/plain' # MIME type
         )
-        
+
         ## create diagrams - output UI slots
         output$comparePlot <- renderUI({
             comparePlotOutL <- lapply(seq_len(nComparePlots), function(i) {
                 plotOutput(paste0("comparePlot", i))
             })
-            
+
             ## convert the list to a tagList and return
             do.call(tagList, comparePlotOutL)
         })
-        
+
         ## the actual plots - adapted from Winston Chang https://gist.github.com/wch/5436415
         for(i in seq_len(nComparePlots)) {
             local({
@@ -938,7 +938,7 @@ shinyApp(
                     } else {
                         NULL
                     }
-                    
+
                     if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                         shotGroups:::compareGroupsPlot(xySub,
                                                        which=localI,
@@ -953,7 +953,7 @@ shinyApp(
                 })
             })
         }
-        
+
         ## save diagrams to file
         output$saveComparePDF <- downloadHandler(
             filename=function() { "groupCompare.pdf" },
@@ -965,7 +965,7 @@ shinyApp(
                 } else {
                     NULL
                 }
-                
+
                 if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                     pdf(file)
                     for(i in seq_len(nComparePlots)) {
@@ -984,11 +984,11 @@ shinyApp(
             },
             contentType='application/pdf' # MIME type
         )
-        
+
         #####---------------------------------------------------------------------------
         ## target plot
         #####---------------------------------------------------------------------------
-        
+
         ## output list - reactive conductor
         output$trgtGroups <- renderUI({
             xy <- coords()
@@ -1002,7 +1002,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         output$trgtTargetSel <- renderUI({
             selected <- 16
             xy <- coords()
@@ -1012,7 +1012,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                 if(hasName(xySub, "target") &&
                    length(unique(xySub[["target"]])) == 1L) {
@@ -1025,7 +1025,7 @@ shinyApp(
             selectInput("trgtTarget", "Target type", choices=targetL,
                         selected=selected)
         })
-        
+
         output$trgtCaliberSel <- renderUI({
             caliber <- 9
             xy <- coords()
@@ -1035,7 +1035,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                 if(hasName(xySub, "caliber") &&
                    length(unique(xySub[["caliber"]])) == 1L) {
@@ -1045,7 +1045,7 @@ shinyApp(
             numericInput("trgtCaliber", "Caliber [mm]",
                          min=0, step=1, value=caliber)
         })
-        
+
         output$targetPlot <- renderPlot({
             xy <- coords()
             xySub <- if(!is.null(xy) && hasName(input, "trgtGroupSel")) {
@@ -1054,7 +1054,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                 drawGroup(xySub,
                           center=input$trgtCenter,
@@ -1082,7 +1082,7 @@ shinyApp(
                 NULL
             }
         })
-        
+
         ## simulated ring count output
         output$simRingCount <- renderPrint({
             xy <- coords()
@@ -1092,7 +1092,7 @@ shinyApp(
             } else {
                 NULL
             }
-            
+
             if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                 if(input$trgtTarget != "1") {
                     simRingCount(xySub,
@@ -1107,7 +1107,7 @@ shinyApp(
                 invisible(NULL)
             }
         })
-        
+
         ## save diagram to file
         output$saveTargetPDF <- downloadHandler(
             filename=function() { "groupTarget.pdf" },
@@ -1119,7 +1119,7 @@ shinyApp(
                 } else {
                     NULL
                 }
-                
+
                 if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
                     pdf(file)
                     drawGroup(xySub,
@@ -1129,6 +1129,7 @@ shinyApp(
                               bbMin=input$trgtBBmin,
                               bbDiag=input$trgtBBdiag,
                               minCirc=input$trgtMinCirc,
+                              minEll=input$trgtMinEll,
                               maxSpread=input$trgtMaxSpread,
                               meanDist=input$trgtMeanDist,
                               confEll=input$trgtConfEll,
@@ -1149,6 +1150,6 @@ shinyApp(
                 }
             },
             contentType='application/pdf' # MIME type
-        )        
+        )
     }
 )

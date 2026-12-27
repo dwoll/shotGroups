@@ -16,7 +16,7 @@ function(app=c("analyze", "hitprob", "range", "angular"), ...) {
     	NA_character_
     }
 
-    if(is.na(appDir)) {
+    if(!nzchar(appDir)) {
         stop("Could not find Shiny directory. Try re-installing 'shotGroups'.", call.=FALSE)
     }
 

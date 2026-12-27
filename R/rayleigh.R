@@ -44,7 +44,13 @@ function(xy, level=0.95, mu, doRob=FALSE) {
     alpha <- 1-level
 
     ## check if we can do robust estimation if so required
-    haveRob <- if(nrow(xy) < 4L) {
+    haveRob <-  if(!requireNamespace("robustbase", quietly=TRUE)) {
+        if(doRob) {
+            warning("Please install package 'robustbase' for robust estimations")
+        }
+
+        FALSE
+    } else if(nrow(xy) < 4L) {
         if(doRob) {
             warning("We need >= 4 points for robust estimations")
         }
