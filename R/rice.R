@@ -216,7 +216,7 @@ function(p, nu, sigma, lower.tail=TRUE) {
     sigma <- args[[3]]
 
     keep <- which((p >= 0) & (p < 1))
-    qq   <- sqrt(qchisq(p, df=2, ncp=(nu/sigma)^2)) * sigma # Marcum Q-function
+    qq   <- sqrt(qchisq(p, df=2, ncp=(nu/sigma)^2, lower.tail=lower.tail)) * sigma # Marcum Q-function
 
     ## for large signal-to-noise ratios, use normal approximation
     s2nr <- nu/sigma                         # signal to noise ratio
