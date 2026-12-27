@@ -41,12 +41,20 @@ function(xy, r=1, unit="unit", dstTarget, conversion,
         warning("Centering only works for data frames, ignored here")
     }
     
-    if(missing(dstTarget)) {
-        dstTarget <- NA_real_
+    dstTarget <- if(missing(dstTarget)    ||
+                    all(is.na(dstTarget)) ||
+                    (length(unique(dstTarget)) > 1L)) {
+        NA_real_
+    } else {
+        mean(dstTarget)
     }
     
-    if(missing(conversion)) {
-        conversion <- NA_character_
+    conversion <- if(missing(conversion)    ||
+                     all(is.na(conversion)) ||
+                     (length(unique(conversion)) > 1L)) {
+        NA_character_
+    } else {
+        unique(conversion)
     }
     
     unit <- match.arg(tolower(unit),
@@ -83,15 +91,14 @@ function(xy, r=1, unit="unit", dstTarget, conversion,
     aspRat <- sqrt(kappa(sigma, exact=TRUE))
     flat   <- 1 - (1/aspRat)             # flattening
 
-    ## infer (x,y)-coord units from conversion
-    unitXY <- getUnits(conversion, first=FALSE)
-
     ## convert r to unit of (x,y)-coordinates
     rNew <- if(unit == "unit") {         # keep unit
         r                                # new r = r
     } else if(tolower(unit) %in% c("deg", "moa", "smoa", "rad", "mrad", "mil")) {
         fromMOA(r, dst=dstTarget, conversion=conversion, type=unit)
     } else {                             # absolute size unit
+        ## infer (x,y)-coord units from conversion
+        unitXY <- getUnits(conversion, first=FALSE)
         r2rNew <- getConvFac(paste0(unit, "2", unitXY))
         r2rNew * r
     }

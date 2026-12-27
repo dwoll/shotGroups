@@ -77,17 +77,16 @@ function(xy, level=0.5, dstTarget, conversion,
     deg  <- atan2(eUp[2], eUp[1])*180 / pi  # angle in degrees
 
     ## magnification factor to turn error ellipse into confidence ellipse
-    Npts <- nrow(xy)                      # number of observations
-    dfn  <- ncol(xy)                      # numerator df
-    dfd  <- Npts-1                        # denominator df
-    mag  <- sqrt(dfn*qf(level, dfn, dfd)) # magnification factor = t-value
+    n   <- nrow(xy)                      # number of observations
+    p   <- ncol(xy)                      # numerator df
+    mag <- sqrt((p*(n-1)/(n-p))*qf(level, p, n-p)) # magnification factor = t-value
 
     ## radii confidence ellipse
     size <- makeMOA(mag*ellRad, dst=dstTarget, conversion=conversion)
-    colnames(size) <- if(dfn == 2L) {
+    colnames(size) <- if(p == 2L) {
         c("semi-major", "semi-minor")
     } else {
-        paste("semi-axis", seq_len(dfn), sep="-")
+        paste("semi-axis", seq_len(p), sep="-")
     }
 
     ## error ellipse characteristics -> radii = sqrt of eigenvalues
@@ -98,10 +97,10 @@ function(xy, level=0.5, dstTarget, conversion,
 
     ## can we do robust estimation?
     haveRobustbase <- requireNamespace("robustbase", quietly=TRUE)
-    haveRob <- if(haveRobustbase && (Npts >= 4L)) {
+    haveRob <- if(haveRobustbase && (n >= 4L)) {
         TRUE
     } else {
-        if(doRob && (Npts < 4L)) {
+        if(doRob && (n < 4L)) {
             warning("We need >= 4 points for robust estimations")
         }
 
