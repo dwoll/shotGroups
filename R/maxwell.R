@@ -15,7 +15,10 @@ function(x, sigma=1) {
     keep <- which((x >= 0) | !is.finite(x))
     if(length(keep) < 1L) { return(dens) }
 
-    dens[keep] <- sqrt(2/pi) * (x^2/sigma[keep]^3)*exp(-x[keep]^2/(2*sigma[keep]^2))
+    dens[keep] <- sqrt(2/pi) * (x[keep]^2/sigma[keep]^3)*exp(-x[keep]^2/(2*sigma[keep]^2))
+    
+    ## special case not caught so far
+    dens[is.infinite(x)] <- 0
     return(dens)
 }
 

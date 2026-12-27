@@ -72,13 +72,13 @@ function(r=1, sigma=diag(2), mu, e, x0, lower.tail=TRUE,
     if(lower.tail) {
         pp[keep] <- 1-cqf
         ## special cases not caught so far
-        pp[which(r == -Inf)] <- 0
-        pp[which(r ==  Inf)] <- 1
+        pp[which(r <= 0)]   <- 0
+        pp[which(r == Inf)] <- 1
     } else {
         pp[keep] <- cqf
         ## special cases not caught so far
-        pp[which(r < 0)]     <- 1
-        pp[which(r ==  Inf)] <- 0
+        pp[which(r <= 0)]   <- 1
+        pp[which(r == Inf)] <- 0
     }
 
     return(pp)
@@ -99,23 +99,30 @@ function(p, sigma=diag(2), mu, e, x0, lower.tail=TRUE, loUp=NULL,
     ## checks on mu, sigma, e are done in getGrubbsParam(), pmvnEll()
     ## initialize quantiles to NA
     qq   <- rep(NA_real_, length(p))
-    keep <- which((p >= 0) & (p < 1))
+    keep <- which((p > 0) & (p < 1))
     if(length(keep) < 1L) { return(qq) }
 
     ## determine search interval(s) for uniroot()
     if(is.null(loUp)) {                  # no search interval given
         ## use Grubbs chi^2 quantile for setting root finding interval
         ## Grubbs-Liu chi^2 and actual distribution can diverge
-        GP <- getGrubbsParam(sigma=sigma, ctr=(x0-mu), accuracy=TRUE)
+        ## 1: Mahalanobis transform wrt e -> integrate over unit disc
+        L      <- chol(e, pivot=TRUE)
+        Esqrt  <- L[ , order(attr(L, "pivot"))]
+        sigma1 <- Esqrt %*% sigma %*% t(Esqrt)
+        
+        GP <- getGrubbsParam(sigma=sigma1, ctr=(x0-mu), accuracy=TRUE)
         qGrubbs   <- qChisqGrubbs(p[keep], m=GP$m, v=GP$v, muX=GP$muX,
                                   varX=GP$varX, l=GP$l, delta=GP$delta,
                                   lower.tail=lower.tail, type="Liu")
         qGrubbs.6 <- qChisqGrubbs(0.6, m=GP$m, v=GP$v, muX=GP$muX,
                                   varX=GP$varX, l=GP$l, delta=GP$delta,
                                   lower.tail=lower.tail, type="Liu")
-        qLo  <- ifelse(p[keep] <= 0.5, 0,         0.25*qGrubbs)
-        qUp  <- ifelse(p[keep] <= 0.5, qGrubbs.6, 1.75*qGrubbs)
-        loUp <- split(cbind(qLo, qUp), seq_along(p))
+        
+        pL   <- if(lower.tail) { p } else { 1-p }
+        qLo  <- ifelse(pL[keep] <= 0.5, 0,         0.25*qGrubbs)
+        qUp  <- ifelse(pL[keep] <= 0.5, qGrubbs.6, 1.75*qGrubbs)
+        loUp <- split(cbind(qLo, qUp), seq_along(keep))
     } else {
         if(is.matrix(loUp)) {
             loUp <- split(loUp, seq_len(nrow(loUp)))
@@ -138,7 +145,7 @@ function(p, sigma=diag(2), mu, e, x0, lower.tail=TRUE, loUp=NULL,
     }
 
     qq[keep] <- unlist(Map(getQ, p=p[keep], x0=list(x0), e=list(e),
-                           mu=list(mu), sigma=list(sigma), loUp=loUp[keep],
+                           mu=list(mu), sigma=list(sigma), loUp=loUp,
                            lower.tail=lower.tail[1]))
 
     return(qq)
@@ -161,16 +168,22 @@ function(n, sigma=diag(2), mu, e, x0, method=c("eigen", "chol", "cdf"),
     ## if n is a vector, its length determines number of random variates
     n <- if(length(n) > 1L) { length(n) } else { n }
 
+    ## 1: Mahalanobis transform wrt e -> integrate over unit disc
+    L      <- chol(e, pivot=TRUE)
+    Esqrt  <- L[ , order(attr(L, "pivot"))]
+    sigma1 <- Esqrt %*% sigma %*% t(Esqrt)
+    
     rn <- if(method == "eigen") {
-        lambda <- eigen(sigma)$values    # eigenvalues
+        lambda  <- eigen(sigma)$values    # eigenvalues
+        vectors <- eigen(sigma)$vectors
 
         ## simulated 2D normal vectors with mean 0
         X  <- matrix(rnorm(n*ncol(sigma)), nrow=n)     # with identity cov-mat
-        xy <- X %*% diag(sqrt(lambda), length(lambda)) # with cov-mat sigma
+        xy <- X %*% diag(sqrt(lambda), length(lambda)) %*% t(vectors) # with cov-mat sigma
 
         ## move to mean mu-x0
         xyMove <- sweep(xy, 2, mu-x0, FUN="+")
-        sqrt(rowSums(xyMove^2))          # distances to center
+        sqrt(rowSums((xyMove %*% t(Esqrt))^2)) # distances to center
     } else if(method == "chol") {
         CF    <- chol(sigma, pivot=TRUE) # Cholesky-factor
         idx   <- order(attr(CF, "pivot"))
@@ -181,7 +194,7 @@ function(n, sigma=diag(2), mu, e, x0, method=c("eigen", "chol", "cdf"),
 
         ## move to mean mu-x0
         xyMove <- sweep(xy, 2, mu-x0, FUN="+")
-        sqrt(rowSums(xyMove^2))          # distances to center
+        sqrt(rowSums((xyMove %*% t(Esqrt))^2)) # distances to center
     } else if(method == "cdf") {
         ## root finding of pmvnEll() given uniform random probabilities:
         ## find x such that F(x) - U = 0
@@ -201,7 +214,7 @@ function(n, sigma=diag(2), mu, e, x0, method=c("eigen", "chol", "cdf"),
         if(is.null(loUp)) {                  # no search interval given
             ## use Grubbs chi^2 quantile for setting root finding interval
             ## Grubbs-Liu chi^2 and actual distribution can diverge
-            GP <- getGrubbsParam(sigma=sigma, ctr=(x0-mu), accuracy=TRUE)
+            GP <- getGrubbsParam(sigma=sigma1, ctr=(x0-mu), accuracy=TRUE)
             qGrubbs   <- qChisqGrubbs(u, m=GP$m, v=GP$v, muX=GP$muX,
                                       varX=GP$varX, l=GP$l, delta=GP$delta, type="Liu")
             qGrubbs.6 <- qChisqGrubbs(0.6, m=GP$m, v=GP$v, muX=GP$muX,

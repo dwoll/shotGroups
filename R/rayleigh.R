@@ -150,7 +150,7 @@ function(x, scale=1) {
 ## Rayleigh pdf based on sigma^2
 dRayleighSq <-
 function(x, scaleSq=1) {
-    is.na(scale) <- (scale <= 0) | !is.finite(scale)
+    is.na(scaleSq) <- (scaleSq <= 0) | !is.finite(scaleSq)
 
     args    <- recycle(x, scaleSq)
     x       <- args[[1]]

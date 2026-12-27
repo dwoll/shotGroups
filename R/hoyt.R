@@ -93,7 +93,7 @@ getEVfromHoyt <-
 function(qpar, omega) {
     nnaQ <- which(!is.na(qpar))
     nnaO <- which(!is.na(omega))
-    stopifnot(all(qpar[nnaQ] > 0), all(qpar[nnaQ] < 1), all(omega[nnaO] > 0))
+    stopifnot(all(qpar[nnaQ] > 0), all(qpar[nnaQ] <= 1), all(omega[nnaO] > 0))
 
     ev2 <- omega / ((1/qpar^2) + 1)      # 2nd eigenvalue
     ev1 <- omega - ev2                   # 1st eigenvalue
@@ -212,6 +212,9 @@ function(q, qpar, omega, lower.tail=TRUE) {
         pp[q == Inf] <- 0
     }
 
+    ## for qpar == 1, fall back to Rayleigh
+    idxQpar1     <- which(abs(qpar-1) < sqrt(.Machine$double.eps))
+    pp[idxQpar1] <- pRayleigh(q[idxQpar1], scale=sqrt(omega[idxQpar1] / 2))
     return(pp)
 }
 
@@ -281,7 +284,7 @@ function(q, qpar, omega, lower.tail=TRUE) {
 ## Hoyt quantile function through root finding of cdf
 qHoyt <-
 function(p, qpar, omega, lower.tail=TRUE, loUp=NULL) {
-    is.na(qpar)  <- (qpar  <  0)  | (qpar > 1) | !is.finite(qpar)
+    is.na(qpar)  <- (qpar  <  0) | (qpar > 1) | !is.finite(qpar)
     is.na(omega) <- (omega <= 0) | !is.finite(omega)
 
     argL  <- recycle(p, qpar, omega)
@@ -289,23 +292,27 @@ function(p, qpar, omega, lower.tail=TRUE, loUp=NULL) {
     qpar  <- argL[[2]]
     omega <- argL[[3]]
 
+    # p    <- if(lower.tail) { p } else { 1-p }
     qq   <- rep(NA_real_, length(p))
-    keep <- which((p >= 0) & (p < 1))
+    keep <- which((p > 0) & (p < 1))
     if(length(keep) < 1L) { return(qq) }     # nothing to do
     
     if(is.null(loUp)) {                  # no search interval given
         ## use Grubbs chi^2 quantile for setting root finding interval
         ## Grubbs-Liu chi^2 and Hoyt can diverge
-        GP <- getGPfromHP(qpar, omega)   # Grubbs parameters
+        GP <- getGPfromHP(qpar[keep], omega[keep])   # Grubbs parameters
         qGrubbs   <- qChisqGrubbs(p[keep], m=GP$m, v=GP$v, muX=GP$muX,
                                   varX=GP$varX, l=GP$l, delta=GP$delta,
                                   lower.tail=lower.tail, type="Liu")
+        
         qGrubbs.6 <- qChisqGrubbs(0.6, m=GP$m, v=GP$v, muX=GP$muX,
                                   varX=GP$varX, l=GP$l, delta=GP$delta,
                                   lower.tail=lower.tail, type="Liu")
-        qLo  <- ifelse(p[keep] <= 0.5, 0,         0.25*qGrubbs)
-        qUp  <- ifelse(p[keep] <= 0.5, qGrubbs.6, 1.75*qGrubbs)
-        loUp <- split(cbind(qLo, qUp), seq_along(p))
+        
+        pL   <- if(lower.tail) { p } else { 1-p }
+        qLo  <- ifelse(pL[keep] <= 0.5, 0,         0.25*qGrubbs)
+        qUp  <- ifelse(pL[keep] <= 0.5, qGrubbs.6, 1.75*qGrubbs)
+        loUp <- split(cbind(qLo, qUp), seq_along(keep))
     } else {
         if(is.matrix(loUp)) {
             loUp <- split(loUp, seq_len(nrow(loUp)))
@@ -327,7 +334,7 @@ function(p, qpar, omega, lower.tail=TRUE, loUp=NULL) {
     }
 
     qq[keep] <- unlist(Map(getQ, p=p[keep], qpar=qpar[keep], omega=omega[keep],
-                           loUp=loUp[keep], lower.tail=lower.tail[1]))
+                           loUp=loUp, lower.tail=lower.tail[1]))
     return(qq)
 }
 
@@ -335,7 +342,7 @@ function(p, qpar, omega, lower.tail=TRUE, loUp=NULL) {
 ## random numbers from Hoyt distribution
 rHoyt <-
 function(n, qpar, omega, method=c("eigen", "chol", "cdf"), loUp=NULL) {
-    is.na(qpar)  <- (qpar  <  0)  | (qpar > 1) | !is.finite(qpar)
+    is.na(qpar)  <- (qpar  <  0) | (qpar > 1) | !is.finite(qpar)
     is.na(omega) <- (omega <= 0) | !is.finite(omega)
     method <- match.arg(method)
 
