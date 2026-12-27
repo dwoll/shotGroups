@@ -21,7 +21,7 @@ function(xy, level=0.5, dstTarget, conversion,
         conversion <- determineConversion(xy)
     }
 
-    xy     <- getXYmat(xy, xyTopLeft=FALSE, center=center, relPOA=FALSE)
+    xy     <- getXYmat(xy, xyTopLeft=FALSE, center=center, relPOA=TRUE)
     center <- FALSE                   # centering was done in getXYmat()
 
     getConfEll(xy, level=level, dstTarget=dstTarget, conversion=conversion,

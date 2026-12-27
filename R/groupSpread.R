@@ -36,6 +36,7 @@ function(xy, center=FALSE, plots=TRUE, CEPlevel=0.5, CIlevel=0.95,
     if(!is.matrix(xy))        { stop("xy must be a matrix") }
     if(!is.numeric(xy))       { stop("xy must be numeric") }
     if(ncol(xy) != 2L)        { stop("xy must have two columns") }
+    if(nrow(xy) <  3L)        { stop("xy must have at least 3 points") }
     if(!is.numeric(CEPlevel)) { stop("CEPlevel must be numeric") }
     if(CEPlevel <= 0)         { stop("CEPlevel must be > 0") }
     if(!is.numeric(CIlevel))  { stop("CIlevel must be numeric") }
@@ -448,7 +449,7 @@ function(xy, which=1L, center=FALSE, CEPlevel=0.5, CIlevel=0.95,
     } else {
         mean(dstTarget)
     }
-
+    
     conversion <- if(missing(conversion)    ||
                      all(is.na(conversion)) ||
                      (length(unique(conversion)) > 1L)) {
@@ -456,7 +457,7 @@ function(xy, which=1L, center=FALSE, CEPlevel=0.5, CIlevel=0.95,
     } else {
         unique(conversion)
     }
-
+    
     #####-----------------------------------------------------------------------
     ## prepare data
     X    <- xy[ , 1]                     # x-coords

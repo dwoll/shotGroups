@@ -250,6 +250,8 @@ determineConversion <- function(x) {
     stopifnot(is.data.frame(x))
     unitDst <- if(hasName(x, "distance.unit")) {
         x[["distance.unit"]]
+    } else if(hasName(x, "dist.unit")) {
+        x[["dist.unit"]]
     } else {
         NA_character_
     }

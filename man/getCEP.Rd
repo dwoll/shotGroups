@@ -118,6 +118,6 @@ CEPr <- cep$CEP$CEP0.5['unit', ]
 \dontrun{
 xy <- matrix(round(rnorm(100, 0, 5), 2), ncol=2)
 getCEP(xy, accuracy=FALSE, dstTarget=25, conversion='m2cm',
-       type=c('Grubbs', 'CorrNormal', 'Rayleigh'))
+       type=c('GrubbsPearson', 'CorrNormal', 'Rayleigh'))
 }
 }

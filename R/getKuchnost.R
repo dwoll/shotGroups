@@ -21,7 +21,7 @@ function(xy, dstTarget, conversion, center=FALSE, doRob=FALSE,
         conversion <- determineConversion(xy)
     }
 
-    xy     <- getXYmat(xy, xyTopLeft=FALSE, center=center, relPOA=FALSE)
+    xy     <- getXYmat(xy, xyTopLeft=FALSE, center=center, relPOA=TRUE)
     center <- FALSE                   # centering was done in getXYmat()
 
     getKuchnost(xy, dstTarget=dstTarget, conversion=conversion,

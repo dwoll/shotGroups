@@ -85,7 +85,7 @@ A list with the results from the numerical analyses and statistical tests.
 }
 \examples{
 # coordinates given by a suitable data frame
-res <- groupSpread(DFtalon, CEPtype=c('Grubbs', 'Rayleigh'), CEPlevel=0.5,
+res <- groupSpread(DFtalon, CEPtype=c('GrubbsPatnaik', 'Rayleigh'), CEPlevel=0.5,
                    CIlevel=0.95, bootCI='none', dstTarget=10, conversion='m2mm')
 names(res)
 res$sdXYrob

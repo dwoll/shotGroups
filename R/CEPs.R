@@ -92,6 +92,7 @@ function(CEPlevel=0.5, ctr=c(0, 0), sigma=diag(length(ctr)), accuracy=FALSE, doR
 
 #####-----------------------------------------------------------------------
 ## Zhang estimate from Zhang & An (2012) p570 eq. 7
+## currently unused, coefficients likely not right, put not public
 CEPZhang <-
 function(CEPlevel=0.5, ctr=c(0, 0), sigma=diag(length(ctr)), accuracy=FALSE,
          isotropic=FALSE, doRob=FALSE, xy) {

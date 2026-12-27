@@ -5,7 +5,7 @@ function(xy) {
 
 getDistToCtr.data.frame <-
 function(xy) {
-    xy <- getXYmat(xy, xyTopLeft=FALSE, relPOA=FALSE)
+    xy <- getXYmat(xy, xyTopLeft=FALSE, relPOA=TRUE)
     NextMethod("getDistToCtr")
 }
 

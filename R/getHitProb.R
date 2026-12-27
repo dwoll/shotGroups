@@ -21,7 +21,7 @@ function(xy, r=1, unit="unit", dstTarget, conversion,
         conversion <- determineConversion(xy)
     }
 
-    xy     <- getXYmat(xy, xyTopLeft=FALSE, center=center, relPOA=FALSE)
+    xy     <- getXYmat(xy, xyTopLeft=FALSE, center=center, relPOA=TRUE)
     center <- FALSE                   # centering was done in getXYmat()
 
     getHitProb(xy, r=r, unit=unit, dstTarget=dstTarget, conversion=conversion,
@@ -189,6 +189,8 @@ function(xy, r=1, unit="unit", dstTarget, conversion,
             } else {                         #  -> Maxwell-Boltzmann distribution
                 pMaxwell(rNew, sigma=MaxParam$sigma["sigma"])
             }
+        } else {
+            NA_real_
         }
     }
 
