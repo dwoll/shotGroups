@@ -47,10 +47,10 @@ function(q, sigma=1, nPerGroup=5, nGroups=1, stat=c("ES", "FoM", "D"),
     
     ## special cases that are distribution independent
     if(lower.tail) {
-        pp[q == -Inf] <- 0
-        pp[q ==  Inf] <- 1
+        pp[q <= 0]   <- 0
+        pp[q == Inf] <- 1
     } else {
-        pp[q < 0]    <- 1
+        pp[q <= 0]   <- 1
         pp[q == Inf] <- 0
     }
     
@@ -72,7 +72,7 @@ function(p, sigma=1, nPerGroup=5, nGroups=1, stat=c("ES", "FoM", "D"),
     sigma <- sigma[1]
     stopifnot(is.numeric(sigma), sigma > 0)
     
-    if(!lower.tail) { p <- 1-p}
+    if(!lower.tail) { p <- 1-p }
 
     p_var    <- paste0(stat, "_Q", sprintf("%.03d", round(1000*p)))
     qq       <- setNames(rep(NA_real_, length(p)), p_var)
@@ -124,11 +124,12 @@ function(p, sigma=1, nPerGroup=5, nGroups=1, stat=c("ES", "FoM", "D"),
                 ## bivariate interpolation over support grid
                 grid_npq <- expand.grid(n=haveN, p=allP)
                 allQ     <- vapply(haveN, function(n) {
-                    qRangeStat(allP, sigma=sigma,
+                    qRangeStat(allP,
+                               sigma=1,
                                nPerGroup=n,
                                nGroups=nGroups,
                                stat=stat,
-                               lower.tail=lower.tail) },
+                               lower.tail=TRUE) },
                     FUN.VALUE=numeric(length(allP)))
                 grid_npq[["q"]] <- c(t(allQ))
 

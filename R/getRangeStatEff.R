@@ -35,7 +35,7 @@ function(n, nGroups=1) {
                          (shotGroups::DFdistr[["nGroups"]] == nG_here))
 
             CV_names <- c("ES", "FoM", "D", "RS")
-            data.matrix(setNames(DFdistr[idx, paste0(CV_names, "_CV")], CV_names))[1, , drop=TRUE]
+            data.matrix(setNames(shotGroups::DFdistr[idx, paste0(CV_names, "_CV")], CV_names))[1, , drop=TRUE]
         } else {
             ## do spline interpolation
             idx     <- shotGroups::DFdistr[["nGroups"]] == nG_here

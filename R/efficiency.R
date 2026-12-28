@@ -58,7 +58,7 @@ function(n, nGroups, CIlevel=0.95, CIwidth,
                          (shotGroups::DFdistr[["nGroups"]] == nG_here))
 
             CV_names <- c("ES", "FoM", "D", "RS")
-            data.matrix(setNames(DFdistr[idx, paste0(CV_names, "_CV")], CV_names))[1, , drop=TRUE]
+            data.matrix(setNames(shotGroups::DFdistr[idx, paste0(CV_names, "_CV")], CV_names))[1, , drop=TRUE]
         } else {
             ## do spline interpolation
             idx     <- shotGroups::DFdistr[["nGroups"]] == nG_here
@@ -98,7 +98,7 @@ function(n, nGroups, CIlevel=0.95, CIwidth,
                    CIwidth       =CIwidth)
     } else if(!missing(nGroups) && missing(CIwidth)) {
         ## nGroups is given, CI width is requested
-        E <- z*CV_m[CV_name, ]/sqrt(nGroups)
+        E <- z*CV_m[CV_name, ]
         data.frame(n      =n,
                    nGroups=nGroups,
                    nShots =nGroups*n,

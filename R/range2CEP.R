@@ -35,19 +35,19 @@ function(x, stat="ES", n, nGroups, CEPlevel=0.5, CIlevel=0.95,
                 res
             })
         })
-
-        list(CEP=CEP, CEPCI=CEPCI)
-    } else {
-        list(CEP=CEP)
     }
 
-    ## collapse sigmaCI list if required and possible
-    if(hasName(sigma, "sigmaCI") && collapse) {
-        for(i in seq_along(CEPCI)) {
-            if(length(CEPCI[[i]]) == 1L) { CEPCI[[i]] <- CEPCI[[c(i, 1)]] }
+    if(hasName(sigma, "sigmaCI")) {
+        ## collapse sigmaCI list if required and possible
+        if(collapse) {
+            for(i in seq_along(CEPCI)) {
+                if(length(CEPCI[[i]]) == 1L) { CEPCI[[i]] <- CEPCI[[c(i, 1)]] }
+            }
+            
+            if(length(CEPCI) == 1L) {
+                CEPCI <- CEPCI[[1]]
+            }
         }
-
-        if(length(CEPCI) == 1L) { CEPCI <- CEPCI[[1]] }
 
         list(CEP=CEP, CEPCI=CEPCI)
     } else {
