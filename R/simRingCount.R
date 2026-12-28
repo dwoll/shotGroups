@@ -62,7 +62,7 @@ simScore_default <-
 function(xy, target, calSize) {
     ## get distance of inner edge of bullet hole to point of aim (0,0)
     ## negative difference -> distance from other side
-    dstPOA <- abs(sqrt(rowSums(xy^2)) - calSize/2)
+    dstPOA <- pmax(sqrt(rowSums(xy^2)) - calSize/2, 0)
 
     ## cut with breaks = ring radii
     rings <- if(hasName(target, "countMouche") && target$countMouche) {
@@ -80,8 +80,8 @@ function(xy, target, calSize) {
         maxAll <- with(target, maxVal)
         if(!all(is.na(unlist(target$inUnit)))) {
             with(target$inUnit, cut(dstPOA, breaks=c(0, ringR[-1], Inf),
-                                    labels=c(target$maxVal:(target$maxVal-target$nRings+1), 0)),
-                 include.lowest=TRUE)
+                                    labels=c(target$maxVal:(target$maxVal-target$nRings+1), 0),
+                                    include.lowest=TRUE))
         } else {
             rep(NA_real_, nrow(xy))
         }

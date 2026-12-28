@@ -2,6 +2,34 @@ $Date: 2025-07-30 23:38:29 +0000 (Wed, 30 Jul 2025) $
 
 SHOTGROUPS RELEASE VERSIONS at https://cran.r-project.org/
 
+Version 0.8.5 (Dec 29, 2026)
+    * getConfEll()
+      - fix degrees of freedom
+    * getKuchnost()
+      - use robust center estimate for centering when doRob=TRUE
+    * getCEP(), getHitProb()
+      - handle 1D Rayleigh case with accuracy=TRUE (folded normal)
+        consistently
+    * getCEP(), getHitProb(), getConfEll(), getKuchnost()
+      - use getXYmat(..., relPOA=TRUE)
+    * drawGroup()
+      - with doRob=TRUE, base shape of confidence ellipse on
+        robust covariance matrix estimate
+    * rRice()
+      - fix offset by factor sqrt(2)
+      - fix lower.tail=FALSE
+    * rmvnEll()
+      - fix for non-diagonal sigma and mu != x0
+    * efficiency()
+      - fix CIwidth by factor 1/sqrt(nGroups)
+    * compareGroups()
+      - make robust against randomly sorted input w/r/t series
+    * simRingCount()
+      - fix scoring dead center shots
+    * Misceallenous
+      - fixes to code for edge cases
+      - fix some help files to make consistent with code
+
 Version 0.8.4 (Jul 30, 2025)
     * Avoid CRAN NOTEs
 

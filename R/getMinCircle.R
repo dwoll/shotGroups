@@ -162,7 +162,12 @@ function(xy) {
     hPts <- xy[H, ]        # points that make up the convex hull
 
     ## remove collinear points on convex hull, if any
-    del <- idCollinear(hPts)
+    del <- if(nrow(xy) > 2L) {
+        idCollinear(hPts)
+    } else {
+        integer(0)
+    }
+    
     if(length(del) >= 1L) {
         H    <- H[-del]
         hPts <- hPts[-del, ]

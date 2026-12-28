@@ -122,8 +122,12 @@ function(DF,
 
     ## prepare data: get (x,y)-coords relative to point of aim as matrix
     ## for each group extract the (x,y)-coords as a matrix
+    ## make sure to drop original (x,y)-columns if present
     extractXY <- function(x) {
-        getXYmat(x, xyTopLeft=xyTopLeft, center=center)
+        XY <- getXYmat(x, xyTopLeft=xyTopLeft, center=center)
+        x[["x"]] <- NULL
+        x[["y"]] <- NULL
+        cbind(x, XY)
     }
 
     xyL  <- lapply(split(DF, DF$series, drop=TRUE), extractXY)
@@ -132,7 +136,7 @@ function(DF,
     names(xyL) <- levels(DF$series)
 
     ## append (x,y)-coords to data frame
-    DF <- cbind(DF, do.call("rbind", xyL))
+    DF <- do.call("rbind", xyL)
 
     ## distances to target per group
     dstTargetGrp <- if(length(dstTarget) == nrow(DF)) {
@@ -153,7 +157,7 @@ function(DF,
     
     conversionGrp <- if(length(conversion) == nrow(DF)) {
         groupConv <- tapply(conversion, DF[["series"]], function(conv) { length(unique(conv)) })
-        if(all(groupConv) == 1L) {
+        if(all(groupConv == 1L)) {
             tapply(conversion, DF[["series"]], unique)
         } else {
             setNames(rep(NA_character_, nlevels(DF[["series"]])), levels(DF[["series"]]))
@@ -480,10 +484,13 @@ function(DF, which=1L, xyTopLeft=TRUE, center=FALSE,
     if(!is.data.frame(DF)) { stop("DF must be a data frame") }
 
     which <- match.arg(as.character(which), choices=1:4)
-
+    
+    ## convert DF names to lower case
+    DF <- setNames(DF, tolower(names(DF)))
+    
     #####-----------------------------------------------------------------------
     ## make sure DF has the required variable names and at least two groups
-    varNames <- tolower(names(DF))       # what variables are present
+    varNames <- names(DF)                # what variables are present
     needsSer <- "series"                 # required
     needsXY1 <- c("point.x", "point.y")  # coordinates must have this name
     needsXY2 <- c("x", "y")              # or this
@@ -557,16 +564,19 @@ function(DF, which=1L, xyTopLeft=TRUE, center=FALSE,
     ## prepare data: get (x,y)-coords relative to point of aim as matrix
     ## for each group extract the (x,y)-coords as a matrix
     extractXY <- function(x) {
-        getXYmat(x, xyTopLeft=xyTopLeft, center=center)
+        XY <- getXYmat(x, xyTopLeft=xyTopLeft, center=center)
+        x[["x"]] <- NULL
+        x[["y"]] <- NULL
+        cbind(x, XY)
     }
     
     xyL  <- lapply(split(DF, DF$series, drop=TRUE), extractXY)
-    nS   <- length(xyL)                   # total number of series
-    nObs <- vapply(xyL, nrow, integer(1)) # number of obs per series
+    nS   <- length(xyL)                    # total number of series
+    nObs <- vapply(xyL, nrow, integer(1L)) # number of obs per series
     names(xyL) <- levels(DF$series)
     
     ## append (x,y)-coords to data frame
-    DF <- cbind(DF, do.call("rbind", xyL))
+    DF <- do.call("rbind", xyL)
 
     ## distances to target per group
     dstTargetGrp <- if(length(dstTarget) == nrow(DF)) {
@@ -587,7 +597,7 @@ function(DF, which=1L, xyTopLeft=TRUE, center=FALSE,
     
     conversionGrp <- if(length(conversion) == nrow(DF)) {
         groupConv <- tapply(conversion, DF[["series"]], function(conv) { length(unique(conv)) })
-        if(all(groupConv) == 1L) {
+        if(all(groupConv == 1L)) {
             tapply(conversion, DF[["series"]], unique)
         } else {
             setNames(rep(NA_character_, nlevels(DF[["series"]])), levels(DF[["series"]]))
