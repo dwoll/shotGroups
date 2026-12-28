@@ -9,10 +9,10 @@
 Density, distribution function, quantile function, and random deviate generation for the Rayleigh distribution. The radius around the true mean in a bivariate uncorrelated normal random variable with equal variances, re-written in polar coordinates (radius and angle), follows a Rayleigh distribution.
 }
 \usage{
-dRayleigh(x, scale)
-pRayleigh(q, scale, lower.tail = TRUE)
-qRayleigh(p, scale, lower.tail = TRUE)
-rRayleigh(n, scale)
+dRayleigh(x, scale = 1)
+pRayleigh(q, scale = 1, lower.tail = TRUE)
+qRayleigh(p, scale = 1, lower.tail = TRUE)
+rRayleigh(n, scale = 1)
 }
 \arguments{
   \item{x, q}{vector of quantiles.}
@@ -24,8 +24,8 @@ rRayleigh(n, scale)
 \value{
 \code{dRayleigh} gives the density, \code{pRayleigh} gives the cumulative distribution function, \code{qRayleigh} gives the quantile function, \code{rRayleigh} generates random deviates.
 
-The length of the result is determined by \code{n} for \code{rRayleigh}, and is the maximum of the lengths of the numerical parameters for the other functions.  
-  
+The length of the result is determined by \code{n} for \code{rRayleigh}, and is the maximum of the lengths of the numerical parameters for the other functions.
+
 In \code{dRayleigh}, \code{pRayleigh} and \code{qRayleigh}, the numerical parameters are recycled to the length of the result. Only the first element of the logical parameters is used. In \code{rRayleigh}, only the first element of \code{scale} is used.
 }
 \details{

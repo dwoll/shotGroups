@@ -9,10 +9,10 @@
 Density, distribution function, quantile function, and random deviate generation for the Maxwell-Boltzmann distribution. The radius around the true mean in a trivariate uncorrelated normal random variable with equal variances, re-written in polar coordinates (radius, azimuth, elevation), follows a Maxwell-Boltzmann distribution.
 }
 \usage{
-dMaxwell(x, sigma)
-pMaxwell(q, sigma, lower.tail = TRUE)
-qMaxwell(p, sigma, lower.tail = TRUE)
-rMaxwell(n, sigma)
+dMaxwell(x, sigma = 1)
+pMaxwell(q, sigma = 1, lower.tail = TRUE)
+qMaxwell(p, sigma = 1, lower.tail = TRUE)
+rMaxwell(n, sigma = 1)
 }
 \arguments{
   \item{x, q}{vector of quantiles.}
@@ -24,8 +24,8 @@ rMaxwell(n, sigma)
 \value{
 \code{dMaxwell} gives the density, \code{pMaxwell} gives the cumulative distribution function, \code{qMaxwell} gives the quantile function, \code{rMaxwell} generates random deviates.
 
-The length of the result is determined by \code{n} for \code{rMaxwell}, and is the maximum of the lengths of the numerical parameters for the other functions.  
-  
+The length of the result is determined by \code{n} for \code{rMaxwell}, and is the maximum of the lengths of the numerical parameters for the other functions.
+
 In \code{dMaxwell}, \code{pMaxwell} and \code{qMaxwell} are recycled to the length of the result. Only the first element of the logical parameters is used. In \code{rRayleigh}, only the first element of \code{sigma} is used.
 }
 \details{

@@ -72,10 +72,9 @@ function(x) {
 getHoytParam.default <-
 function(x) {
     if(!is.numeric(x))  { stop("x must be numeric") }
-    if(any(x < 0))      { stop("x must be >= 0") }
     if(length(x) != 2L) { stop("x must have length 2") }
     if(!all(x >= -sqrt(.Machine$double.eps) * abs(max(x)))) {
-        stop("x is numerically not positive definite")
+        stop("x must be >= 0")
     }
 
     x   <- sort(x, decreasing=TRUE)          # largest eigenvalue first
@@ -85,6 +84,7 @@ function(x) {
     qpar  <- 1 / sqrt(((ev1+ev2) / ev2) - 1) # Hoyt q
     omega <- ev1+ev2                         # Hoyt omega
 
+    stopifnot(qpar >= 0, omega > 0)
     return(list(q=qpar, omega=omega))
 }
 

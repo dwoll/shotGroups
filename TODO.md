@@ -1,5 +1,6 @@
 # TODO
 
+ * `getRangeStatEff.Rd` formula mismatch. The docs say efficiency is “one over the square root of” nTotal·CV², but the code computes 1/(nTotal*CV^2) with no sqrt. The values are also not normalized (RS efficiency ≈3.1 at n=5, where the Rayleigh estimator should be near 1, i.e. 1/(2*nTotal*CV^2)). Clarify the definition.
  * `getRangeStatCI()` is prediction interval, not confidence interval
  * pMaxwell upper tail loses precision (maxwell.R:42). 1 - (cdf) cancels in the far tail. Use 2*pnorm(z, lower.tail=FALSE) + sqrt(2/pi)*z*exp(-z^2/2
  * quantile functions should return 0 / Inf for p=1

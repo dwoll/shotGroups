@@ -122,7 +122,7 @@ function(xy, level=0.95, mu, doRob=FALSE) {
     return(list(sigma=c(sigma=sigHat, sigCIlo=sigCIlo,    sigCIup=sigCIup),
                   RSD=c(RSD  =RSD,    RSDciLo=RSDci[1],   RSDciUp=RSDci[2]),
                    MR=c(MR   =MR,      MRciLo=MRci[1],     MRciUp=MRci[2]),
-                 MEDR=c(MEDR =MEDR,  MEDRciLo=MEDRci[1], MEDRciUP=MEDRci[2])))
+                 MEDR=c(MEDR =MEDR,  MEDRciLo=MEDRci[1], MEDRciUp=MEDRci[2])))
 }
 
 #####---------------------------------------------------------------------------
