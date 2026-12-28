@@ -57,7 +57,7 @@ parse_ShotMarkerCSV <- function(x) {
                                  stringsAsFactors=FALSE)
         session_date <- as.Date(strptime(session_info[["V1"]], format="%b %d %Y"))
         session_name <- session_info[["V2"]]
-        dist_start   <- regexpr("[[:digit:]]+(mm|m|y|yd|f|ft)", session[1])
+        dist_start   <- regexpr("[[:digit:].]+(mm|m|y|yd|f|ft)", session[1])
         dist_len     <- attr(dist_start, "match.length")
         dist_end     <- dist_start + dist_len - 1
         session_dist_str  <- substring(session[1],
@@ -166,6 +166,7 @@ parse_ShotMarkerBackup <- function(f) {
     ## untar backup file into random temp directory
     tmpf <- paste0("sm_", gsub("^[^0-9](.+)$", "\\1", tempfile(pattern="", tmpdir="")))
     tmpd <- normalizePath(file.path(tempdir(), tmpf), mustWork=FALSE)
+    on.exit(unlink(tmpd, recursive=TRUE))
     untar(f, exdir=tmpd)
     Sys.chmod(tmpd, mode="0755")
     

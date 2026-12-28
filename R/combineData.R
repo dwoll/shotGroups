@@ -23,6 +23,7 @@ function(DFs) {
 
     ## if variable group does not exist, is NA or empty - set
     setGroup <- function(x) {
+        x <- setNames(x, tolower(names(x))) # convert to lower case
         if(!hasName(x, "group")) {
             x$group <- 1
         } else if(all(x$group == "") || all(is.na(x$group))) {
@@ -42,7 +43,6 @@ function(DFs) {
 
     ## make sure each data frame has either X, Y or Point.X, Point.Y
     replaceXY <- function(x) {
-        x        <- setNames(x, tolower(names(x))) # convert to lower case
         dfNames  <- names(x)
         needsXY1 <- c("point.x", "point.y")  # coordinates must have this name
         needsXY2 <- c("x", "y")              # or this

@@ -524,7 +524,7 @@ function(xy, center=FALSE,
                 deg  <- atan2(eUp[2], eUp[1])*180 / pi  # angle in degrees
                 
                 text(x=txtPos_X, y=txtPos_Y, labels=round(bBoxMin$diag, 2),
-                     col=cols["bbDiag"], srt=deg, adj=c(0.5, 0.5))
+                     col=cols["bbMinDiag"], srt=deg, adj=c(0.5, 0.5))
             }
         }
     }

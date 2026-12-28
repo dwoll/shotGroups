@@ -92,6 +92,7 @@ convertTarget_default <- function(x, unit, dstTarget, conversion) {
     x$inUnit <- if(tolower(unit) %in% c("deg", "moa", "smoa", "rad", "mrad", "mil"))  {  # angular size
         ## infer distance unit from conversion
         dst      <- unique(dstTarget)
+        stopifnot(length(dst) == 1L)
         unitDst  <- unique(getUnits(conversion, first=TRUE))
         ringConv <- paste0(unitDst, "2", x[["unitTarget"]])
         Map(getMOA, x[["convert"]], conversion=ringConv, dst=dst, type=unit)

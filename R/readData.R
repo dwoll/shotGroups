@@ -345,6 +345,8 @@ function(fPath=".", fNames, fPat, combine=TRUE) {
     }
     
     DFs <- lapply(files, readMe)
+    DFs <- Filter(Negate(is.null), DFs)
+    stopifnot(length(DFs) >= 1L)
 
     names(DFs) <- paste0("file", seq_along(DFs))  # name them
     

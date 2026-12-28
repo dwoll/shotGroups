@@ -5,7 +5,7 @@
 \usage{readDataArcheryWC(fPath = ".", fNames, fPat, combine = TRUE,
                   dstTarget, conversion)}
 \arguments{
-  \item{fPath}{a character string containing the path to the folder with the SIUS output files, e.g. \code{'c:/folder/siusFiles'}.}
+  \item{fPath}{a character string containing the path to the folder with the output files, e.g. \code{'c:/folder/files'}.}
   \item{fNames}{a character vector containing the file names of the files that should be read in.}
   \item{fPat}{a character string containing the regular-expression that describes all names of files that should be read in. E.g., \code{'^points[[:digit:]]{2}\\\\.txt$'} for filenames \code{'points**.txt'}, where \code{**} are 2 digits. See \code{\link{regex}}, \code{\link[utils]{glob2rx}}.}
   \item{combine}{logical: combine the data into one big data frame with \code{\link[shotGroups]{combineData}}?}

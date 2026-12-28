@@ -47,8 +47,8 @@
   \item{caliber}{a numerical value indicating the bullet diameter in mm.}
   \item{level}{a numerical vector giving the coverages of the confidence ellipses and CEPs.}
   \item{dstTarget}{a numerical value giving the distance to the target - used in MOA calculation. Acts as override if variable \code{distance} is already included in \code{xy}. See \code{\link[shotGroups]{getMOA}}.}
-  \item{conversion}{how to convert the measurement unit for distance to target to that of the (x,y)-coordinates in MOA calculation. Acts as override if variables \code{dist.unit} and \code{point.unit} are already included in \code{xy}. Example \code{'m2cm'}. See \code{\link[shotGroups]{getMOA}}.}
-  \item{unit}{Measurement unit for the diagram. Defalt \code{'unit'} indicates that the measurement unit given in \code{conversion} should be used. Possible values are \code{'unit', 'm', 'cm', 'mm', 'yd', 'ft', 'in', 'deg', 'MOA', 'SMOA', 'rad', 'mrad', 'mil'}.}
+  \item{conversion}{how to convert the measurement unit for distance to target to that of the (x,y)-coordinates in MOA calculation. Acts as override if variables \code{distance.unit} and \code{point.unit} are already included in \code{xy}. Example \code{'m2cm'}. See \code{\link[shotGroups]{getMOA}}.}
+  \item{unit}{Measurement unit for the diagram. Default \code{'unit'} indicates that the measurement unit given in \code{conversion} should be used. Possible values are \code{'unit', 'm', 'cm', 'mm', 'yd', 'ft', 'in', 'deg', 'MOA', 'SMOA', 'rad', 'mrad', 'mil'}.}
   \item{alpha}{a numerical value in [0,1] which controls the alpha blending for simulated transparency used to draw the bullet holes}
   \item{target}{a character string like 'ISSF_100m' indicating the target type to be drawn in the scatterplot. See \code{\link[shotGroups]{targets}}.}
 }
@@ -65,7 +65,7 @@ Invisibly returns a list with the following components, all converted to \code{u
   \item{maxPairDist}{maximum pairwise distance between points (center-to-center, = maximum spread).}
   \item{meanDist}{mean distance to group center.}
   \item{confEll}{confidence ellipse with coverage \code{level} as returned by \code{\link[shotGroups]{getConfEll}} (robust with \code{doRob=TRUE}).}
-  \item{CEP}{Rayleigh estimate for the circular error probable CEP with coverage \code{level}.}
+  \item{CEP}{Correlated normal estimate for the circular error probable CEP with coverage \code{level}.}
   \item{target}{Definition of the selected target in original and converted measurement units.}
   \item{ringCount}{Simulated and maximum ring count as returned by \code{\link[shotGroups]{simRingCount}}.}
 }
