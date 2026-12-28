@@ -215,13 +215,15 @@ function(p, nu, sigma, lower.tail=TRUE) {
     nu    <- args[[2]]
     sigma <- args[[3]]
 
-    keep <- which((p >= 0) & (p < 1))
-    qq   <- sqrt(qchisq(p, df=2, ncp=(nu/sigma)^2, lower.tail=lower.tail)) * sigma # Marcum Q-function
+    ## invalid p is handled in qchisq()
+    ## Marcum Q-function
+    qq <- sqrt(qchisq(p, df=2, ncp=(nu/sigma)^2, lower.tail=lower.tail)) * sigma
 
     ## for large signal-to-noise ratios, use normal approximation
     s2nr <- nu/sigma                         # signal to noise ratio
     rMSD <- getMSDfromRice(nu, sigma)        # M, SD of radial error
 
+    keep       <- which((p >= 0) & (p < 1))
     keepS2NR24 <- keep[keep %in% which(s2nr > 24)]
     keepS2NR52 <- keep[keep %in% which(s2nr > 52)]
     qq[keepS2NR24] <- qnorm(p[keepS2NR24], mean=rMSD$mean[keepS2NR24],

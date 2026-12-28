@@ -10,6 +10,7 @@ function(n, nGroups, CIlevel=0.95, CIwidth,
               all(n <= max(shotGroups::DFdistr[["n"]])),
               all(CIlevel > 0))
 
+    n <- as.integer(n)
     if(!missing(nGroups)) {
         stopifnot(is.numeric(nGroups),
                   nGroups > 0)
@@ -31,6 +32,8 @@ function(n, nGroups, CIlevel=0.95, CIwidth,
     ## that is tabulated in DFdistr
     have_n       <- sort(unique(shotGroups::DFdistr[["n"]]))
     have_nGroups <- sort(unique(shotGroups::DFdistr[["nGroups"]]))
+    
+    stopifnot(all(nGroups_use %in% have_nGroups))
 
     CV_map  <- c("RAYLEIGH"="RS", "ES"="ES", "FOM"="FoM", "D"="D")
     CV_name <- unname(CV_map[stat])

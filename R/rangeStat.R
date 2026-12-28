@@ -46,7 +46,7 @@ function(q, sigma=1, nPerGroup=5, nGroups=1, stat=c("ES", "FoM", "D"),
                            lower.tail=lower.tail[1]))
     
     ## special cases that are distribution independent
-    if(lower.tail) {
+    if(lower.tail[1]) {
         pp[q <= 0]   <- 0
         pp[q == Inf] <- 1
     } else {
@@ -72,7 +72,7 @@ function(p, sigma=1, nPerGroup=5, nGroups=1, stat=c("ES", "FoM", "D"),
     sigma <- sigma[1]
     stopifnot(is.numeric(sigma), sigma > 0)
     
-    if(!lower.tail) { p <- 1-p }
+    if(!lower.tail[1]) { p <- 1-p }
 
     p_var    <- paste0(stat, "_Q", sprintf("%.03d", round(1000*p)))
     qq       <- setNames(rep(NA_real_, length(p)), p_var)

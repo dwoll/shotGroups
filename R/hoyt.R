@@ -197,15 +197,15 @@ function(q, qpar, omega, lower.tail=TRUE) {
 
     y <- q[keep] / sqrt(omega[keep])
     if(lower.tail) {
-        pp[keep] <- marcumQ( betaQ*y, alphaQ*y, nu=1, lower.tail=lower.tail) -
-                    marcumQ(alphaQ*y,  betaQ*y, nu=1, lower.tail=lower.tail)
+        pp[keep] <- marcumQ( betaQ*y, alphaQ*y, nu=1, lower.tail=lower.tail[1]) -
+                    marcumQ(alphaQ*y,  betaQ*y, nu=1, lower.tail=lower.tail[1])
 
         ## special cases not caught so far
         pp[q == -Inf] <- 0
         pp[q ==  Inf] <- 1
     } else {
-        pp[keep] <- 1 + marcumQ( betaQ*y, alphaQ*y, nu=1, lower.tail=lower.tail) -
-                        marcumQ(alphaQ*y,  betaQ*y, nu=1, lower.tail=lower.tail)
+        pp[keep] <- 1 + marcumQ( betaQ*y, alphaQ*y, nu=1, lower.tail=lower.tail[1]) -
+                        marcumQ(alphaQ*y,  betaQ*y, nu=1, lower.tail=lower.tail[1])
 
         ## special cases not caught so far
         pp[q < 0]    <- 1
@@ -303,13 +303,13 @@ function(p, qpar, omega, lower.tail=TRUE, loUp=NULL) {
         GP <- getGPfromHP(qpar[keep], omega[keep])   # Grubbs parameters
         qGrubbs   <- qChisqGrubbs(p[keep], m=GP$m, v=GP$v, muX=GP$muX,
                                   varX=GP$varX, l=GP$l, delta=GP$delta,
-                                  lower.tail=lower.tail, type="Liu")
+                                  lower.tail=lower.tail[1], type="Liu")
         
         qGrubbs.6 <- qChisqGrubbs(0.6, m=GP$m, v=GP$v, muX=GP$muX,
                                   varX=GP$varX, l=GP$l, delta=GP$delta,
-                                  lower.tail=lower.tail, type="Liu")
+                                  lower.tail=lower.tail[1], type="Liu")
         
-        pL   <- if(lower.tail) { p } else { 1-p }
+        pL   <- if(lower.tail[1]) { p } else { 1-p }
         qLo  <- ifelse(pL[keep] <= 0.5, 0,         0.25*qGrubbs)
         qUp  <- ifelse(pL[keep] <= 0.5, qGrubbs.6, 1.75*qGrubbs)
         loUp <- split(cbind(qLo, qUp), seq_along(keep))

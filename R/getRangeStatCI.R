@@ -18,6 +18,22 @@ function(x, stat="ES", n, nGroups, CIlevel=0.95, collapse=TRUE,
                       choices=c("ES", "FOM", "D"),
                       several.ok=TRUE)
 
+    dstTarget <- if(missing(dstTarget)    ||
+                    all(is.na(dstTarget)) ||
+                    (length(unique(dstTarget)) > 1L)) {
+        NA_real_
+    } else {
+        unique(dstTarget)
+    }
+    
+    conversion <- if(missing(conversion)    ||
+                     all(is.na(conversion)) ||
+                     (length(unique(conversion)) > 1L)) {
+        NA_character_
+    } else {
+        unique(conversion)
+    }
+    
     argL  <- recycle(x, stat)
     x     <- argL[[1]]
     stat  <- c(ES="ES", FOM="FoM", D="D")[argL[[2]]]
@@ -42,25 +58,9 @@ function(x, stat="ES", n, nGroups, CIlevel=0.95, collapse=TRUE,
         warning(c("CIlevel must be in (0,1) and was set to ", CIlevel))
     }
 
-    dstTarget <- if(missing(dstTarget)    ||
-                    all(is.na(dstTarget)) ||
-                    (length(unique(dstTarget)) > 1L)) {
-        NA_real_
-    } else {
-        unique(dstTarget)
-    }
-
-    conversion <- if(missing(conversion)    ||
-                     all(is.na(conversion)) ||
-                     (length(unique(conversion)) > 1L)) {
-        NA_character_
-    } else {
-        unique(conversion)
-    }
-
     alpha    <- 1 - CIlevel
     idxGroup <- which(shotGroups::DFdistr[["nGroups"]] == nGroups)
-    haveN    <- unique(shotGroups::DFdistr[["n"]])
+    haveN    <- unique(shotGroups::DFdistr[["n"]][idxGroup])
     haveCI   <- c(0.5, 0.8, 0.9, 0.95, 0.99)
 
     ## Rayleigh sigma: use lookup table or monotone spline interpolation

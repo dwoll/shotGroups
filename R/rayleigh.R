@@ -179,7 +179,7 @@ function(q, scale=1, lower.tail=TRUE) {
     pp   <- numeric(length(q))
     keep <- which((q >= 0) | !is.finite(q))
 
-    if(lower.tail) {
+    if(lower.tail[1]) {
         pp[keep] <- -expm1(-0.5 * (q[keep]/scale[keep])^2)
         ## some special values not caught before
         pp[which(q == -Inf)] <- 0
@@ -207,7 +207,7 @@ function(p, scale=1, lower.tail=TRUE) {
     qq   <- rep(NA_real_, length(p))
     if(length(keep) < 1) { return(qq) }
 
-    qq[keep] <- if(lower.tail) {
+    qq[keep] <- if(lower.tail[1]) {
         scale[keep] * sqrt(-2 * log1p(-p[keep]))
     } else {
         scale[keep] * sqrt(-2 * log(p[keep]))

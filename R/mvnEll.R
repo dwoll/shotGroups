@@ -69,7 +69,7 @@ function(r=1, sigma=diag(2), mu, e, x0, lower.tail=TRUE,
     pp[!is.finite(r)] <- NA_real_
 
     ## CompQuadForm returns survival probabilities (1-F)
-    if(lower.tail) {
+    if(lower.tail[1]) {
         pp[keep] <- 1-cqf
         ## special cases not caught so far
         pp[which(r <= 0)]   <- 0
@@ -114,12 +114,12 @@ function(p, sigma=diag(2), mu, e, x0, lower.tail=TRUE, loUp=NULL,
         GP <- getGrubbsParam(sigma=sigma1, ctr=(x0-mu), accuracy=TRUE)
         qGrubbs   <- qChisqGrubbs(p[keep], m=GP$m, v=GP$v, muX=GP$muX,
                                   varX=GP$varX, l=GP$l, delta=GP$delta,
-                                  lower.tail=lower.tail, type="Liu")
+                                  lower.tail=lower.tail[1], type="Liu")
         qGrubbs.6 <- qChisqGrubbs(0.6, m=GP$m, v=GP$v, muX=GP$muX,
                                   varX=GP$varX, l=GP$l, delta=GP$delta,
-                                  lower.tail=lower.tail, type="Liu")
+                                  lower.tail=lower.tail[1], type="Liu")
         
-        pL   <- if(lower.tail) { p } else { 1-p }
+        pL   <- if(lower.tail[1]) { p } else { 1-p }
         qLo  <- ifelse(pL[keep] <= 0.5, 0,         0.25*qGrubbs)
         qUp  <- ifelse(pL[keep] <= 0.5, qGrubbs.6, 1.75*qGrubbs)
         loUp <- split(cbind(qLo, qUp), seq_along(keep))

@@ -34,7 +34,7 @@ function(q, sigma=1, lower.tail=TRUE) {
     pp   <- numeric(length(q))
     keep <- which((q >= 0) | !is.finite(q))
 
-    if(lower.tail) {
+    if(lower.tail[1]) {
         pp[keep] <- 2*pnorm(q[keep]/sigma[keep]) - 1 -
             sqrt(2/pi) * (q[keep]/sigma[keep])*exp(-q[keep]^2/(2*sigma[keep]^2))
 
@@ -67,7 +67,7 @@ function(p, sigma=1, lower.tail=TRUE) {
     if(length(keep) < 1L) { return(qq) }
 
     qq[keep] <- sqrt(qgamma(p[keep], shape=3/2, scale=2*sigma[keep]^2,
-                            lower.tail=lower.tail))
+                            lower.tail=lower.tail[1]))
 
     return(qq)
 }
