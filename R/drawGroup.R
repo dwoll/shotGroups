@@ -180,7 +180,6 @@ function(xy, center=FALSE,
         } else {
             stop("No non-missing coordinates")
         }
-        
     }
 
     ## to determine axis limits later, collect all results in a vector
@@ -266,10 +265,12 @@ function(xy, center=FALSE,
             cEll <- lapply(level, function(x) {
                 getConfEll(xyNew, level=x, dstTarget=dstTarget, conversion=conversion, doRob=TRUE) })
 
-            ## overwrite size and ctr with robust estimates
+            ## overwrite size, ctr, cov, shape with robust estimates
             cEll <- lapply(cEll, function(x) {
-                x$ctr  <- x$ctrRob
-                x$size <- x$sizeRob
+                x$ctr   <- x$ctrRob
+                x$size  <- x$sizeRob
+                x$cov   <- x$covRob
+                x$shape <- x$shapeRob
                 x })
         } else {
             cEll <- lapply(level, function(x) {
@@ -284,10 +285,10 @@ function(xy, center=FALSE,
             x$size <- x$size["unit", ]
 
             ## for axis limits
-            axisLimsX <- c(axisLimsX, x$ctr[1] + x$size["semi-major"],
-                                      x$ctr[1] - x$size["semi-major"])
-            axisLimsY <- c(axisLimsY, x$ctr[2] + x$size["semi-major"],
-                                      x$ctr[2] - x$size["semi-major"])
+            axisLimsX <<- c(axisLimsX, x$ctr[1] + x$size["semi-major"],
+                                       x$ctr[1] - x$size["semi-major"])
+            axisLimsY <<- c(axisLimsY, x$ctr[2] + x$size["semi-major"],
+                                       x$ctr[2] - x$size["semi-major"])
             x })                         # drop RAD, MOA, SMOA, rad, mrad, mil
         res$confEll <- cEllCopy
     }
@@ -618,7 +619,7 @@ function(xy, center=FALSE,
         legPch  <- c(legPch, NA)
 
         if(valueID) {
-            ctr <- colMeans(xy)
+            ctr <- colMeans(xyNew)
             txtPos_X_top <- 0
             txtPos_Y_top <- meanDstCtr + strheight("1234")
             ang    <- -pi/4

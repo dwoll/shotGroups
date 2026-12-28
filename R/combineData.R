@@ -128,8 +128,10 @@ function(DFs) {
     runs         <- rle(as.character(orgSer))
     runs$values  <- seq_along(runs$values)
     seriesNum    <- inverse.rle(runs)
-    DFall$series <- factor(paste(seriesNum, DFall$group, sep="_"),
-                           labels=unique(paste(seriesNum, DFall$group, sep="_")))
+    format_str   <- paste0("%.", nchar(max(unique(seriesNum))), "d")
+    seriesStr    <- sprintf(format_str, seriesNum)
+    DFall$series <- factor(paste(seriesStr, DFall$group, sep="_"),
+                           labels=unique(paste(seriesStr, DFall$group, sep="_")))
 
     ## convert orgSer to a factor with consecutively numbered levels
     DFall$seriesNum <- seriesNum

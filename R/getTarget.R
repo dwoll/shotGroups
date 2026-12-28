@@ -21,7 +21,7 @@ function(x, unit, dstTarget, conversion) {
         }
         
         if(x > length(shotGroups::targets)) {
-            trgt[[x]]
+            trgt[[x - length(shotGroups::targets)]]
         } else {
             shotGroups::targets[[x]]
         }
