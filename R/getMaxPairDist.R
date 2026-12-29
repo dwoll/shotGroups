@@ -19,7 +19,8 @@ function(xy) {
         return(list(d=0, idx=nrow(xy)))
     }
     
-    xy <- na.omit(xy)
+    idx_compl <- which(complete.cases(xy))
+    xy        <- na.omit(xy)
     if(nrow(xy) < 2L) {
         warning("Maximum pairwise distance needs >= 2 non missing points")
         return(list(d=NA_real_, idx=NA_integer_))
@@ -49,5 +50,7 @@ function(xy) {
         dst  <- max(dMat)                      # max distance
     }
 
-    return(list(d=dst, idx=mPts))
+    ## map indices of complete case matrix back to original matrix
+    idx <- idx_compl[mPts]
+    return(list(d=dst, idx=idx))
 }

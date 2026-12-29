@@ -11,7 +11,7 @@
 \method{getMinEllipse}{default}(xy, tol = 0.001, max_iter = 1000)
 }
 \arguments{
-   \item{xy}{either a numerical (n x 2)-matrix with the (x,y)-coordinates of n >= 2 points (1 row of coordinates per point), or a data frame with either the variables \code{x}, \code{y} or \code{point.x}, \code{point.y}.}
+   \item{xy}{either a numerical (n x 2)-matrix with the (x,y)-coordinates of n >= 3 points (1 row of coordinates per point), or a data frame with either the variables \code{x}, \code{y} or \code{point.x}, \code{point.y}.}
    \item{tol}{numerical tolerance value. Should be < 1.}
    \item{max_iter}{maximum number of iterations.}
 }

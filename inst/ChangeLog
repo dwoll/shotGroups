@@ -25,7 +25,9 @@ Version 0.8.5 (Dec 29, 2026)
     * compareGroups()
       - make robust against randomly sorted input w/r/t series
     * simRingCount()
-      - fix scoring dead center shots
+      - fix scoring bullseye shots
+    * getMaxPairDist()
+      - fix for matrices with missing values
     * Misceallenous
       - fixes to code for edge cases
       - fix some help files to make consistent with code

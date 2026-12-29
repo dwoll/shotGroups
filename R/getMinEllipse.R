@@ -1,5 +1,6 @@
 ## getMinEllipse() requires convex hull without collinear points
 ## https://stackoverflow.com/a/1768440
+## Khachiyan algorithm
 
 ## minimal enclosing ellipse
 getMinEllipse <-
@@ -17,7 +18,7 @@ getMinEllipse.default <-
 function(xy, tol=0.001, max_iter=1000) {
     if(!is.matrix(xy))  { stop("xy must be a matrix") }
     if(!is.numeric(xy)) { stop("xy must be numeric") }
-    if(nrow(xy) < 2L)   { stop("There must be at least two points") }
+    if(nrow(xy) < 3L)   { stop("There must be at least 3 points") }
     # if(!(ncol(xy) %in% c(2L, 3L))) { stop("xy must have two or three columns") }
     if(ncol(xy) != 2L)  { stop("xy must have two columns") } # 3D untested
     
@@ -37,7 +38,7 @@ function(xy, tol=0.001, max_iter=1000) {
 
     # Khachiyan's algorithm
     while((err > tol) && (iter < max_iter)) {
-        X         <- Q %*% diag(u) %*% t(Q)
+        X         <- Q %*% diag(u, nrow=N) %*% t(Q)
         m         <- diag(t(Q) %*% chol2inv(chol(X)) %*% Q) # avoid solve(X)
         maximum   <- max(m)
         j         <- which.max(m)

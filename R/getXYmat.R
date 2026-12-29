@@ -56,10 +56,10 @@ function(DF,
     }
     
     DF <- if(center) {
-        if(hasName(DF, "series")) {        # center per group
+        if(hasName(DF, "series")) {      # center per group
             DFspl <- split(DF, DF$series, drop=TRUE)
             DFL   <- lapply(DFspl, centerOne)
-            do.call("rbind", DFL)
+            unsplit(DFL, DF$series)
         } else {                         # center overall
             centerOne(DF)
         }
