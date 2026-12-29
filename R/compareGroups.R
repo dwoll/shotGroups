@@ -8,7 +8,8 @@ function(DF,
          CEPtype="CorrNormal",
          CEPlevel=0.5,
          CIlevel=0.95,
-         dstTarget, conversion) {
+         dstTarget,
+         conversion) {
     if(!is.data.frame(DF))    { stop("DF must be a data frame") }
     if(!is.numeric(CEPlevel)) { stop("CEPlevel must be numeric") }
     if(CEPlevel <= 0)         { stop("CEPlevel must be > 0") }
@@ -123,21 +124,26 @@ function(DF,
     ## prepare data: get (x,y)-coords relative to point of aim as matrix
     ## for each group extract the (x,y)-coords as a matrix
     ## make sure to drop original (x,y)-columns if present
-    extractXY <- function(x) {
-        XY <- getXYmat(x, xyTopLeft=xyTopLeft, center=center)
-        x[["x"]] <- NULL
-        x[["y"]] <- NULL
-        cbind(x, XY)
+    extractXY <- function(x, addx=FALSE) {
+        xym <- getXYmat(x, xyTopLeft=xyTopLeft, center=center)
+        if(addx) {
+            x[["x"]] <- NULL
+            x[["y"]] <- NULL
+            cbind(x, xym)
+        } else {
+            xym
+        }
     }
 
-    xyL  <- lapply(split(DF, DF$series, drop=TRUE), extractXY)
-    nS   <- length(xyL)                   # total number of series
-    nObs <- vapply(xyL, nrow, integer(1)) # number of obs per series
+    xyL        <- lapply(split(DF, DF$series, drop=TRUE), extractXY, addx=FALSE)
+    nS         <- length(xyL)                   # total number of series
+    nObs       <- vapply(xyL, nrow, integer(1)) # number of obs per series
     names(xyL) <- levels(DF$series)
-
+    
     ## append (x,y)-coords to data frame
-    DF <- do.call("rbind", xyL)
-
+    xyL_df <- lapply(split(DF, DF$series, drop=TRUE), extractXY, addx=TRUE)
+    DF     <- do.call(rbind, xyL_df)
+    
     ## distances to target per group
     dstTargetGrp <- if(length(dstTarget) == nrow(DF)) {
         ## check that distance is homogeneous per group

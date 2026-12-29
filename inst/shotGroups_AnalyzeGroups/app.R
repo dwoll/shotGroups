@@ -850,7 +850,7 @@ shinyApp(
                 NULL
             }
 
-            if(!is.null(xySub) && (nrow(xySub) >= 1L)) {
+            if(!is.null(xySub) && (nrow(xySub) >= 1L) && (length(groupSel) >= 2L)) {
                 res <- compareGroups(xySub,
                                      plots=FALSE,
                                      xyTopLeft=input$cmpXYTL,
@@ -859,6 +859,7 @@ shinyApp(
                                      #                          Walt=c('two.sided', 'less', 'greater'),
                                      CEPtype=CEPtype,
                                      CEPlevel=input$compareCEPlevel,
+                                     dstTarget=input$dstTrgt,
                                      CIlevel=input$compareCIlevel,
                                      conversion=conversionStr())
                 list(len=length(groupSel), res=res)
