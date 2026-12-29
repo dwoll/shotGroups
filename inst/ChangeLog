@@ -29,6 +29,8 @@ Version 0.8.5 (Dec 29, 2026)
       - fix scoring bullseye shots
     * getMaxPairDist()
       - fix for matrices with missing values
+    * Shiny apps
+      - drop support for outdated bs4Dash versions
     * Misceallenous
       - fix code for edge cases
       - fix some help files to make consistent with code

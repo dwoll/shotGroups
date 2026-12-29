@@ -83,7 +83,7 @@ shinyApp(
         output$abs2Ang <- renderPrint({
             dstTrgt1     <- input$dstTrgt1
             unitDstTrgt1 <- unitsDstInv[input$unitDst1]
-            szeAbs1      <- as.numeric(strsplit(input$angszeAbs1, "[[:blank:]]")[[1]])
+            szeAbs1      <- as.numeric(strsplit(trimws(input$angszeAbs1), "[[:space:],;]+")[[1]])
             unitAbs1     <- unitsAbsInv[input$angszeUnitAbs1]
             unitAngOut1  <- unitsAngInv[input$angszeUnitAngOut1]
             
@@ -112,7 +112,7 @@ shinyApp(
         output$ang2Abs <- renderPrint({
             dstTrgt2     <- input$dstTrgt2
             unitDstTrgt2 <- unitsDstInv[input$unitDst2]
-            szeAng2     <- as.numeric(strsplit(input$angszeAng2, "[[:blank:]]")[[1]])
+            szeAng2     <- as.numeric(strsplit(trimws(input$angszeAng2), "[[:space:],;]+")[[1]])
             unitAng2    <- unitsAngInv[input$angszeUnitAng2]
             unitAbsOut2 <- unitsAbsInv[input$angszeUnitAbsOut2]
             
@@ -135,8 +135,8 @@ shinyApp(
         })
         
         output$angAbs2Dist <- renderPrint({
-            szeAbs3     <- as.numeric(strsplit(input$angszeAbs3, "[[:blank:]]")[[1]])
-            szeAng3     <- as.numeric(strsplit(input$angszeAng3, "[[:blank:]]")[[1]])
+            szeAbs3     <- as.numeric(strsplit(trimws(input$angszeAbs3), "[[:space:],;]+")[[1]])
+            szeAng3     <- as.numeric(strsplit(trimws(input$angszeAng3), "[[:space:],;]+")[[1]])
             unitAbs3    <- unitsAbsInv[input$angszeUnitAbs3]
             unitAng3    <- unitsAngInv[input$angszeUnitAng3]
             unitDstOut3 <- unitsAbsInv[input$angszeUnitDstOut3]

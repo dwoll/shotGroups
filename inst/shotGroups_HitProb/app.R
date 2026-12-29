@@ -295,6 +295,8 @@ shinyApp(
                             3
                         } else if(unit %in% c("in", "inch")) {
                             4
+                        } else {
+                            NA_character_
                         }
                     } else {
                         NA_character_
@@ -590,11 +592,20 @@ shinyApp(
                     "CorrNormal"
                 }
                 
+                unit_radius <- hitpRUnitInv[[input$hitpUnitR]]
+                unit_coords <- unitsXYInv[input$unitXY]
+                unit_dist   <- unitsDstInv[input$hitpUnitExtraDst2]
+                hitpR_use   <- if(unit_radius == "unit") {
+                    input$hitpR
+                } else {
+                    conv_str <- paste0(unit_radius, "2", unit_coords)
+                    shotGroups:::getConvFac(conv_str)*input$hitpR
+                }
+                
                 ## radius -> hit probability
-                MOA <- getMOA(input$hitpR,
+                MOA <- getMOA(hitpR_use,
                               dst=input$hitpExtraDst2,
-                              conversion=paste0(unitsDstInv[input$hitpUnitExtraDst2], "2",
-                                                unitsXYInv[input$unitXY], collapse=""))
+                              conversion=paste0(unit_dist, "2", unit_coords, collapse=""))
                 
                 x <- getHitProb(xySub,
                                 r=MOA,
@@ -606,8 +617,8 @@ shinyApp(
                                 type=CEPtype,
                                 doRob=input$hitpDoRob2)
                 
-                setNames(list(x), paste0("hitProbRadius_", input$hitpR, "_@",
-                                         input$hitpExtraDst2, unitsDstInv[input$hitpUnitExtraDst2]))
+                setNames(list(x), paste0("hitProbRadius_", hitpR_use, "_@",
+                                         input$hitpExtraDst2, unit_dist))
             } else {
                 invisible(NULL)
             }

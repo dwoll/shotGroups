@@ -317,6 +317,8 @@ shinyApp(
                             3
                         } else if(unit %in% c("in", "inch")) {
                             4
+                        } else {
+                            NA_character_
                         }
                     } else {
                         NA_character_
@@ -421,7 +423,9 @@ shinyApp(
                 writeLines(fileName(), con=file)
                 out <- shapeList()
                 if(!is.null(out)) {
-                    outSel <- out[shapeOutInv[input$shapeOut]]
+                    ## some requested stats may be missing because package is not installed
+                    req    <- shapeOutInv[input$shapeOut]
+                    outSel <- out[req[hasName(out, req)]]
                     outSelNames <- names(outSel)
                     Map(textOut, outSel, outSelNames, file)
                 } else {

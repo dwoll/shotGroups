@@ -23,21 +23,9 @@ function(app=c("analyze", "hitprob", "range", "angular"), ...) {
     if(requireNamespace("shiny", quietly=TRUE)) {
         ## check if we have bs4Dash for newer GUI
         if(requireNamespace("bs4Dash", quietly=TRUE)) {
-            ## breaking changes introduced in bs4Dash 2.0.0
-            ## check which version is available
-            bs4Dash_version <- packageVersion("bs4Dash")
-            if(compareVersion("2.0.0", as.character(bs4Dash_version)) <= 0) {
-                # appDir_legacy <- paste0(appDir, "_legacy")
-                # shiny::runApp(appDir_legacy, ...)
-                shiny::runApp(appDir, ...)
-            } else {
-                appDir_bs4Dash_old <- paste0(appDir, "_bs4Dash_05")
-                shiny::runApp(appDir_bs4Dash_old, ...)
-            }
+            shiny::runApp(appDir, ...)
         } else {
-            warning("Package 'bs4Dash' not found - running legacy version")
-            appDir_legacy <- paste0(appDir, "_legacy")
-            shiny::runApp(appDir_legacy, ...)
+            stop("Could not find package bs4Dash - please install first")
         }
     } else {
         stop("Could not find package shiny - please install first")
