@@ -4,7 +4,7 @@ SHOTGROUPS RELEASE VERSIONS at https://cran.r-project.org/
 
 Version 0.8.5 (Dec 29, 2026)
     * getConfEll()
-      - fix degrees of freedom
+      - fix F distribution degrees of freedom
     * getKuchnost()
       - use robust center estimate for centering when doRob=TRUE
     * getCEP(), getHitProb()
