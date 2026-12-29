@@ -67,7 +67,9 @@ function(xy, level=0.95, doRob=FALSE, type=c("LiZhangDai", "MOM")) {
         max(ce, 0)
     } else if(type == "LiZhangDai") {
         ## ML -> bad for low SNR -> instead: Li, Zhang & Dai, 2009
-        max(ce, (1/(bias+1)) * sum(ctr^2))
+        ## in standardized units: max(T - p, T/(p+1)) with T = N*sum(ctr^2)/sigma^2
+        ## -> back on the original scale (multiply by sigma^2/N)
+        max(ce, sum(ctr^2) / (p + 1))
     }
 
     ## c4 correction for negative bias due to taking square root (concave)

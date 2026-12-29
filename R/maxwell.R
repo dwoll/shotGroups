@@ -31,19 +31,22 @@ function(q, sigma=1, lower.tail=TRUE) {
     q     <- args[[1]]
     sigma <- args[[2]]
 
-    pp   <- numeric(length(q))
-    keep <- which((q >= 0) | !is.finite(q))
+    pp       <- numeric(length(q))
+    keep     <- which((q >= 0) | !is.finite(q))
+    pp[keep] <- pchisq((q[keep]/sigma[keep])^2, df=3, lower.tail=lower.tail[1])
 
     if(lower.tail[1]) {
-        pp[keep] <- 2*pnorm(q[keep]/sigma[keep]) - 1 -
-            sqrt(2/pi) * (q[keep]/sigma[keep])*exp(-q[keep]^2/(2*sigma[keep]^2))
+        ## loses precision
+        ## pp[keep] <- 2*pnorm(q[keep]/sigma[keep]) - 1 -
+        ##     sqrt(2/pi) * (q[keep]/sigma[keep])*exp(-q[keep]^2/(2*sigma[keep]^2))
 
         ## some special values not caught before
-        pp[which(q == -Inf)] <- 0
+        pp[which(q < 0)]     <- 0
         pp[which(q ==  Inf)] <- 1
     } else {
-        pp[keep] <- 1 - (2*pnorm(q[keep]/sigma[keep]) - 1 -
-            sqrt(2/pi) * (q[keep]/sigma[keep])*exp(-q[keep]^2/(2*sigma[keep]^2)))
+        ## loses precision
+        ## pp[keep] <- 1 - (2*pnorm(q[keep]/sigma[keep]) - 1 -
+        ##     sqrt(2/pi) * (q[keep]/sigma[keep])*exp(-q[keep]^2/(2*sigma[keep]^2)))
 
         ## some special values not caught before
         pp[which(q < 0)]    <- 1

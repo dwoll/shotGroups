@@ -52,7 +52,10 @@ function(xy) {
     ## check if the points are collinear: qr(xy)$rank == 1, or:
     ## determinant of difference matrix = 0, no need to use det()
     dMat <- rbind(c(xDeltaA, yDeltaA), c(xDeltaB, yDeltaB))
-    if(isTRUE(all.equal(dMat[1,1]*dMat[2,2] - dMat[1,2]*dMat[2,1], 0, check.attributes=FALSE))) {
+    ## collinear if |det| is negligible relative to the squared extent of the points
+    detVal <- dMat[1, 1]*dMat[2, 2] - dMat[1, 2]*dMat[2, 1]
+    scl    <- max(abs(c(xDeltaA, yDeltaA, xDeltaB, yDeltaB, xDeltaC, yDeltaC)))
+    if(scl == 0 || abs(detVal) <= 1e-10 * scl^2) {
         ## define the circle as the one that's centered between the points
         rangeX <- range(c(aa[1], bb[1], cc[1]))
         rangeY <- range(c(aa[2], bb[2], cc[2]))

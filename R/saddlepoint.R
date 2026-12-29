@@ -18,7 +18,8 @@
 saddlepoint <-
 function(x, lambda, h=rep(1, length(lambda)), delta=rep(0, length(lambda))) {
     n <- length(lambda)
-    stopifnot(length(x)     == 1L,
+    stopifnot(all(x > 0),
+              length(x)     == 1L,
               length(h)     == n,
               length(delta) == n,
               !anyNA(lambda),
@@ -69,8 +70,16 @@ function(x, lambda, h=rep(1, length(lambda)), delta=rep(0, length(lambda))) {
     w <- sign(zeta_hat)*sqrt(2*(zeta_hat*x_scl - K(zeta_hat)))
     v <- zeta_hat*sqrt(Kprime_prime(zeta_hat))
 
-    if(abs(zeta_hat) < 1e-4) {
-        NA_real_
+    if(is.na(zeta_hat) || (abs(zeta_hat) < 1e-4)) {
+        ## saddlepoint fails near mean
+        ## use Lugannani-Rice limit
+        k1 <- sum((h + delta)*lambda_scl)                # K'(0)   = mean
+        k2 <- 2*sum((h + 2*delta)*lambda_scl^2)          # K''(0)  = variance
+        k3 <- 8*sum((h + 3*delta)*lambda_scl^3)          # K'''(0)
+        pMean <- 0.5 - k3/(6*sqrt(2*pi)*k2^1.5)          # P(X > mean)
+        ## first-order correction for x != mean, using the normal density at
+        ## the mean: dP/dx ~ -1/sqrt(2*pi*k2)
+        min(1, max(0, pMean - (x_scl - k1)/sqrt(2*pi*k2)))
     } else {
         pnorm(w + log(v/w)/w, lower.tail=FALSE)
     }
