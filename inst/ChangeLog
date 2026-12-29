@@ -17,6 +17,7 @@ Version 0.8.5 (Dec 29, 2026)
         robust covariance matrix estimate
     * rRice()
       - fix offset by factor sqrt(2)
+    * qRice()
       - fix lower.tail=FALSE
     * rmvnEll()
       - fix for non-diagonal sigma and mu != x0
@@ -29,7 +30,7 @@ Version 0.8.5 (Dec 29, 2026)
     * getMaxPairDist()
       - fix for matrices with missing values
     * Misceallenous
-      - fixes to code for edge cases
+      - fix code for edge cases
       - fix some help files to make consistent with code
 
 Version 0.8.4 (Jul 30, 2025)

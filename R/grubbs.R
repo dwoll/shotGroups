@@ -76,7 +76,7 @@ getGPfromHP <-
 function(qpar, omega) {
     nnaQ <- which(!is.na(qpar))
     nnaO <- which(!is.na(omega))
-    stopifnot(all(qpar[nnaQ] > 0), all(qpar[nnaQ] < 1), all(omega[nnaO] > 0))
+    stopifnot(all(qpar[nnaQ] > 0), all(qpar[nnaQ] <= 1), all(omega[nnaO] > 0))
 
     ## eigenvalues from q and omega
     ev2 <- omega / ((1/qpar^2) + 1)

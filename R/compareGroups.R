@@ -142,7 +142,7 @@ function(DF,
     dstTargetGrp <- if(length(dstTarget) == nrow(DF)) {
         ## check that distance is homogeneous per group
         groupVar <- tapply(dstTarget, DF[["series"]], var)
-        if(sum(groupVar) < sqrt(.Machine$double.eps)) {
+        if(isTRUE(sum(groupVar) < sqrt(.Machine$double.eps))) {
             tapply(dstTarget, DF[["series"]], mean)
         } else {
             setNames(rep(NA_real_, nlevels(DF[["series"]])), levels(DF[["series"]]))
@@ -282,9 +282,9 @@ function(DF,
     #####-----------------------------------------------------------------------
     ## tests for equal spread
     ## 2 groups:   Ansari-Bradley for x- and y-coords
-    ##             Kruskal-Wallis for distance to center
-    ## > 2 groups: Fligner-Killeen for x- and y-coords
     ##             Wilcoxon Rank Sum (= Mann-Whitney U) for distance to center
+    ## > 2 groups: Fligner-Killeen for x- and y-coords
+    ##             Kruskal-Wallis for distance to center
     dstCtrGrp <- unlist(dstCtrL)           # distances to group center grouped by series
     MRGrp     <- do.call("rbind", MRL)[ , "unit"]
     MRCIGrp   <- do.call("rbind", sigMRci)
@@ -347,7 +347,12 @@ function(DF,
         }
 
         ## confidence ellipse
-        confElls <- Map(getConfEll, xyL, level=CEPlevel, dst=dstTargetGrp, conversion=conversionGrp)
+        confElls <- Map(getConfEll,
+                        xyL,
+                        level=CEPlevel,
+                        doRob=FALSE,
+                        dstTarget=dstTargetGrp,
+                        conversion=conversionGrp)
 
         ## adjust axis limits
         getConfEllLims <- function(x) {
@@ -582,7 +587,7 @@ function(DF, which=1L, xyTopLeft=TRUE, center=FALSE,
     dstTargetGrp <- if(length(dstTarget) == nrow(DF)) {
         ## check that distance is homogeneous per group
         groupVar <- tapply(dstTarget, DF[["series"]], var)
-        if(sum(groupVar) < sqrt(.Machine$double.eps)) {
+        if(isTRUE(sum(groupVar) < sqrt(.Machine$double.eps))) {
             tapply(dstTarget, DF[["series"]], mean)
         } else {
             setNames(rep(NA_real_, nlevels(DF[["series"]])), levels(DF[["series"]]))
@@ -682,8 +687,13 @@ function(DF, which=1L, xyTopLeft=TRUE, center=FALSE,
                                          labels=levels(DF$series)))
 
     ## confidence ellipse
-    confElls <- Map(getConfEll, xyL, level=CEPlevel, dst=dstTargetGrp, conversion=conversionGrp)
-
+    confElls <- Map(getConfEll,
+                    xyL,
+                    level=CEPlevel,
+                    doRob=FALSE,
+                    dstTarget=dstTargetGrp,
+                    conversion=conversionGrp)
+    
     ## for axis limits
     getConfEllLims <- function(x) {
         cbind(X=c(x$ctr[1] + x$size["unit", "semi-major"],

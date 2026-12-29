@@ -82,6 +82,11 @@ function(DF,
         DF$aim.x <- 0
         DF$aim.y <- 0
     }
+
+    ## set z POA if coord exists but POA missing
+    if(hasName(DF, "point.z") && !hasName(DF, "aim.z")) {
+        DF$aim.z <- 0
+    }
     
     ## coords relative to point of aim
     ## y-coords exported from OnTarget: (0,0) is top-left
@@ -92,7 +97,7 @@ function(DF,
           DF$point.y - DF$aim.y
     }
 
-    z <- if("point.z" %in% dfNames) {
+    z <- if(hasName(DF, "point.z") && hasName(DF, "aim.z")) {
         DF$point.z - DF$aim.z            # z-coords
     } else {
         NULL

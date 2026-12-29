@@ -113,8 +113,8 @@ function(xy, deg=TRUE) {
     dAC <- d[2]
     dBC <- d[3]
 
-    ## dAB*dAC should not be 0
-    if(isTRUE(all.equal(dAB*dAC, 0, check.attributes=FALSE))) {
+    ## dAB*dBC should not be 0
+    if(isTRUE(all.equal(dAB*dAC*dBC, 0, check.attributes=FALSE))) {
         stop("Some edges have zero length")
     }
 

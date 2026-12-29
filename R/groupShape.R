@@ -91,7 +91,7 @@ function(xy, center=FALSE, plots=TRUE, bandW=0.5, outlier=c("mcd", "pca"),
 
     if(haveRob) {
         rob <- robustbase::covMcd(xy, cor=TRUE)
-        res$corXYrob <- rob$cor         # robust estimate correlation-matrix
+        res$corXYrob <- rob$cor              # robust estimate correlation-matrix
 
         #####-------------------------------------------------------------------
         ## outlier-analysis for joint distribution of (x,y)-coords

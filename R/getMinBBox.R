@@ -18,8 +18,15 @@ function(xy) {
 
     ## rotating calipers algorithm using the convex hull
     H    <- chull(xy)                    # hull indices, vertices ordered clockwise
-    hull <- xy[H, ]                      # hull vertices
+    hull <- xy[H, , drop=FALSE]          # hull vertices
 
+    ## degenerate case: all collinear points
+    if(nrow(hull) == 1L) {
+        return(list(pts=hull, width=0, height=0,
+                    FoM=0, diag=0, angle=0))
+        
+    }
+    
     ## algorithm works even with collinear points on convex hull
     ## - other than getMinCirc()
     # del <- idCollinear(hull)
@@ -32,12 +39,12 @@ function(xy) {
     #     }
     # }
     
-    n <- length(H)                       # number of hull vertices
+    n <- length(H)                          # number of hull vertices
     
     ## unit basis vectors for all subspaces spanned by the hull edges
-    hDir  <- diff(rbind(hull, hull[1,])) # account for circular hull vertices
-    hLens <- sqrt(rowSums(hDir^2))       # length of basis vectors
-    huDir <- diag(1/hLens) %*% hDir      # scaled to unit length
+    hDir  <- diff(rbind(hull, hull[1,]))    # account for circular hull vertices
+    hLens <- sqrt(rowSums(hDir^2))          # length of basis vectors
+    huDir <- diag(1/hLens, nrow=n) %*% hDir # scaled to unit length
 
     ## unit basis vectors for the orthogonal subspaces
     ## rotation by 90 deg -> y' = x, x' = -y
