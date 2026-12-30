@@ -1,8 +1,8 @@
 Package: shotGroups
 Type: Package
 Title: Analyze Shot Group Data
-Version: 0.8.4
-Date: 2025-07-30
+Version: 0.8.5
+Date: 2026-12-30
 Authors@R: person("Daniel", "Wollschlaeger", role=c("aut", "cre"), email="dwoll@kuci.org")
 Maintainer: Daniel Wollschlaeger <dwoll@kuci.org>
 Depends: R (>= 3.5.0)
@@ -24,4 +24,3 @@ Description: Analyzes shooting data with respect to group shape,
         extreme spread. Includes a set of web-based graphical user
         interfaces.
 License: GPL (>= 2)
-Config/roxygen2/version: 8.1.2

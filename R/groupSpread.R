@@ -214,7 +214,7 @@ function(xy, center=FALSE, plots=TRUE, CEPlevel=0.5, CIlevel=0.95,
     dstCtrMax  <- max(dstCtr)
 
     ## radial standard deviation
-    ## https://ballistipedia.com/index.php?title=Describing_Precision
+    ## https://ballistipedia.com/wiki/Describing_Precision/
     rayParam <- getRayParam(xy, level=CIlevel, doRob=FALSE)
 
     ## sigma, RSD, MR estimates with parametric confidence intervals
@@ -449,7 +449,7 @@ function(xy, which=1L, center=FALSE, CEPlevel=0.5, CIlevel=0.95,
     } else {
         mean(dstTarget)
     }
-    
+
     conversion <- if(missing(conversion)    ||
                      all(is.na(conversion)) ||
                      (length(unique(conversion)) > 1L)) {
@@ -457,7 +457,7 @@ function(xy, which=1L, center=FALSE, CEPlevel=0.5, CIlevel=0.95,
     } else {
         unique(conversion)
     }
-    
+
     #####-----------------------------------------------------------------------
     ## prepare data
     X    <- xy[ , 1]                     # x-coords
@@ -513,7 +513,7 @@ function(xy, which=1L, center=FALSE, CEPlevel=0.5, CIlevel=0.95,
     dstCtr <- getDistToCtr(xy)
 
     ## radial standard deviation
-    ## https://ballistipedia.com/index.php?title=Describing_Precision
+    ## https://ballistipedia.com/wiki/Describing_Precision/
     rayParam <- getRayParam(xy, level=CIlevel, doRob=FALSE)
 
     ## sigma, RSD, MR estimates with parametric confidence intervals

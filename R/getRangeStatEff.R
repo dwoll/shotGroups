@@ -2,7 +2,7 @@
 ## calculate efficiency of range statistics
 ## independent of nGroups (because coefficient of variation is)
 ## but accept nGroups anyway to check
-## https://ballistipedia.com/index.php?title=Range_Statistics
+## https://ballistipedia.com/wiki/Range_Statistics/
 getRangeStatEff <-
 function(n, nGroups=1) {
     stopifnot(is.numeric(n),

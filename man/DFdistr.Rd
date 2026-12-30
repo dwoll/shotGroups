@@ -96,7 +96,7 @@ Used in \code{\link[shotGroups]{range2sigma}} to estimate Rayleigh parameter sig
 
 See the following source for an independent simulation, and for the rationale behind using it to estimate Rayleigh sigma:
 
-\url{https://ballistipedia.com/index.php?title=Range_Statistics}
+\url{https://ballistipedia.com/wiki/Range_Statistics/}
 
 An older eqivalent simulation with less repetitions was done by Taylor and Grubbs (1975).
 }

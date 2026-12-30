@@ -2,7 +2,7 @@
 ## c4(n) correction factor for taking the square root of the variance of a
 ## normally distributed random variable with n observations -> E(s) = c4*sigma
 ## https://en.wikipedia.org/wiki/Unbiased_estimation_of_standard_deviation
-## https://ballistipedia.com/index.php?title=Measuring_Precision#Estimating_.CF.83
+## https://ballistipedia.com/wiki/Measuring_Precision/
 ## always <= 1
 c4 <-
 function(n) {

@@ -2,7 +2,7 @@
 ## convert extreme spread / figure of merit / bounding box diagonal
 ## to Rayleigh sigma using lookup table from 1000000 runs for each
 ## combination of n*nGroups
-## https://ballistipedia.com/index.php?title=Range_Statistics
+## https://ballistipedia.com/wiki/Range_Statistics/
 
 range2sigma <-
 function(x, stat="ES", n, nGroups, CIlevel=0.95, collapse=TRUE,

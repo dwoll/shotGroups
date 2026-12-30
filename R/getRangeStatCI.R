@@ -2,7 +2,7 @@
 ## get range statistic CIs
 ## using lookup table from 1000000 runs for each
 ## combination of n*nGroups
-## https://ballistipedia.com/index.php?title=Range_Statistics
+## https://ballistipedia.com/wiki/Range_Statistics/
 
 getRangeStatCI <-
 function(x, stat="ES", n, nGroups, CIlevel=0.95, collapse=TRUE,
@@ -25,7 +25,7 @@ function(x, stat="ES", n, nGroups, CIlevel=0.95, collapse=TRUE,
     } else {
         unique(dstTarget)
     }
-    
+
     conversion <- if(missing(conversion)    ||
                      all(is.na(conversion)) ||
                      (length(unique(conversion)) > 1L)) {
@@ -33,7 +33,7 @@ function(x, stat="ES", n, nGroups, CIlevel=0.95, collapse=TRUE,
     } else {
         unique(conversion)
     }
-    
+
     argL  <- recycle(x, stat)
     x     <- argL[[1]]
     stat  <- c(ES="ES", FOM="FoM", D="D")[argL[[2]]]

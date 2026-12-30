@@ -1,6 +1,5 @@
 # TODO
 
- * `getRangeStatEff.Rd` formula mismatch. The docs say efficiency is "one over the square root of" nTotal·CV², but the code computes 1/(nTotal*CV^2) with no sqrt. The values are also not normalized (RS efficiency ≈3.1 at n=5, where the Rayleigh estimator should be near 1, i.e. 1/(2*nTotal*CV^2)). Clarify the definition.
  * `getRangeStatCI()` is prediction interval, not confidence interval
  * quantile functions should return 0 / Inf for p=1
  * function: rescale group to make variances equal, by removing excess variance from x or y, or Mahalanobis + rescaling?

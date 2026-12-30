@@ -9,7 +9,7 @@ Scale group coordinates to discount excess variance
 Artificially scale existing group to change its horizontal or vertical variance. Useful to discount excess variance from varying cross-wind or bullet velocity. Assumes uncorrelated (xy)-coordinates.
 }
 \usage{
-scaleGroup(xy, varX, varY, varZ)
+scaleGroup(xy, varX, varY)
 
 \method{scaleGroup}{data.frame}(xy, varX, varY)
 
@@ -53,7 +53,7 @@ xy1_scl <- scaleGroup(xy1, varX=TRUE)
 diag(cov(xy1_scl))
 
 # coordinates of group with excess vertical variance
-# due to variability in bullet velocity 
+# due to variability in bullet velocity
 xy2 <- cbind(x=c(2.18, -0.10, -0.17, -0.53, -0.94, -0.23,  0.42,
                  0.38,  0.78,  0.51,  0.19, -0.14, -0.23, -1.44,
                 -0.46, -0.43,  0.32,  0.77, -0.43, -0.48),

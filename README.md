@@ -3,7 +3,7 @@ shotGroups
 
 ## Analyze shot group data with R
 
-The `shotGroups` package adds functionality to the open source [R environment for statistical computing](https://www.r-project.org/). It provides functions to read in, plot, statistically describe, analyze, and compare shooting data with respect to group shape, precision, and accuracy. This includes graphical methods, descriptive statistics, and inference tests using standard, but also non-parametric and robust statistical techniques. The data can be imported from files produced by [OnTarget PC and OnTarget TDS](https://www.ontargetshooting.com/), [TARAN](https://taran.ptosis.ch/), [ShotMarker e-target](https://autotrickler.com/pages/shotmarker), [Silver Mountain e-target](https://www.silvermountaintargets.com/), or from custom data files in text format with a similar structure.
+The `shotGroups` package adds functionality to the open source [R environment for statistical computing](https://www.r-project.org/). It provides functions to read in, plot, statistically describe, analyze, and compare shooting data with respect to group shape, precision, and accuracy. This includes graphical methods, descriptive statistics, and inference tests using standard, but also non-parametric and robust statistical techniques. The data can be imported from files produced by [OnTarget PC and OnTarget TDS](https://ontargetshooting.com/), [TARAN](https://taran.ptosis.ch/), [ShotMarker e-target](https://autotrickler.com/pages/shotmarker), [Silver Mountain e-target](https://www.silvermountaintargets.com/), or from custom data files in text format with a similar structure.
 
  * The package includes limited support for the analysis of three-dimensional data.
  * Inference from range statistics like extreme spread is also supported.
@@ -12,7 +12,7 @@ The `shotGroups` package adds functionality to the open source [R environment fo
     * [shiny.imbei.uni-mainz.de/shotGroups_AngularSize/](https://shiny.imbei.uni-mainz.de/shotGroups_AngularSize/)
     * [shiny.imbei.uni-mainz.de/shotGroups_HitProb/](https://shiny.imbei.uni-mainz.de/shotGroups_HitProb/)
     * [shiny.imbei.uni-mainz.de/shotGroups_RangeStat/](https://shiny.imbei.uni-mainz.de/shotGroups_RangeStat/)
- * For further explanations and an example walkthrough, see the [package vignette](https://cloud.r-project.org/web/packages/shotGroups/vignettes/shotGroups.pdf).
+ * For further explanations and an example walkthrough, see the [package vignette](https://cran.r-project.org/package=shotGroups).
  * A good source for statistical methods for analyzing shot groups is [Ballistipedia](https://ballistipedia.com/).
 
 Daniel Wollschlaeger

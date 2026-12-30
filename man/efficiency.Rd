@@ -16,7 +16,7 @@ Based on the lookup table \code{\link[shotGroups]{DFdistr}} with results form a 
 
 The number of required groups is approximate as the calculation assumes a normal distribution for the mean statistic. Details for the calculation can be found under
 
-\url{https://ballistipedia.com/index.php?title=Range_Statistics}
+\url{https://ballistipedia.com/wiki/Range_Statistics/}
 
 \url{http://www.geoffrey-kolbe.com/articles/rimfire_accuracy/group_statistics.htm}
 

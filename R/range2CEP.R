@@ -3,7 +3,7 @@
 ## extreme spread / figure of merit / bounding box diagonal
 ## to Rayleigh sigma using lookup table from 1000000 runs for each
 ## combination of n*nGroups
-## https://ballistipedia.com/index.php?title=Range_Statistics
+## https://ballistipedia.com/wiki/Range_Statistics/
 
 range2CEP <-
 function(x, stat="ES", n, nGroups, CEPlevel=0.5, CIlevel=0.95,
@@ -43,7 +43,7 @@ function(x, stat="ES", n, nGroups, CEPlevel=0.5, CIlevel=0.95,
             for(i in seq_along(CEPCI)) {
                 if(length(CEPCI[[i]]) == 1L) { CEPCI[[i]] <- CEPCI[[c(i, 1)]] }
             }
-            
+
             if(length(CEPCI) == 1L) {
                 CEPCI <- CEPCI[[1]]
             }
